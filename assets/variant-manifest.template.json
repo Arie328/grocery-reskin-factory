@@ -9,7 +9,9 @@
     "specificHost": "Android / Google Play",
     "productDecisions": "fixed-by-user-in-this-conversation",
     "record": "项目确认单.md",
-    "usageScope": "internal-team-source-reuse"
+    "usageScope": "internal-team-source-reuse",
+    "questionPolicy": "critical-gaps-only-suggest-and-proceed",
+    "decisionStatus": "resolve-from-actual-user-instructions-and-project-record"
   },
   "core": {
     "sourceAccessRequired": true,

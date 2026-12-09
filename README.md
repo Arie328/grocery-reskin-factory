@@ -26,6 +26,17 @@ git clone https://github.com/Arie328/grocery-reskin-factory.git "$HOME/.codex/sk
 
 ## 调用示例
 
+最少只需告诉Agent要做什么主题；不必先填写PRD或整理好全部素材：
+
+```text
+使用 $grocery-reskin-factory，做一个医院主题的团队新游戏。
+请先读取已有信息，关键缺口才问，其他给建议并推进。
+```
+
+主题完全没定也可以先说“帮我选一个适合母版的主题”；Agent会给可实现的方向供选择。医院只是示例，不会因为模板里出现过就自动立项。
+
+信息比较齐时可以这样调用：
+
 ```text
 使用 $grocery-reskin-factory。
 
@@ -36,6 +47,14 @@ git clone https://github.com/Arie328/grocery-reskin-factory.git "$HOME/.codex/sk
 ```
 
 医院只是示例；实际题材由使用者指定。Agent 应读取源码、整理文件并落实差异，使用者主要决定主题、确认素材效果及修改需要调整的数值，无须手动重填所有模板。
+
+## 缺信息时会怎样问
+
+默认**关键缺口才问，其他先给建议并推进**。Agent先读当前聊天、已有项目记录与相关源码；已确定的人群、Android/Google Play、玩法和接入方案不再问。通常一次只问1个最关键的问题，必要时最多3个同阶段问题，并给具体推荐及取舍。暂定名称、数值先继承、技术规格及安全输出目录由Agent处理。
+
+Codex环境支持且用途/模式允许时使用结构化问答；没有选择框时用简短聊天问题，非交互任务则记录待答及可继续项。Skill不要求安装问答插件或切换模式，也不保证所有环境的弹窗一致。素材查找/生成、私有素材外传及额外费用按实际授权处理，预选项、沉默或空回复都不算允许。
+
+质量不足时先修复客观缺陷；确实需要用户选择的风格问题，给实际对比、具体不足与建议，避免只问“好不好看”。回答和变化由Agent写进《项目确认单.md》，下一次继续先读取，减少重复沟通。详见[问答与上手流程](references/问答与上手流程.md)。
 
 ## 源码来源与前提
 
@@ -50,7 +69,7 @@ git clone https://github.com/Arie328/grocery-reskin-factory.git "$HOME/.codex/sk
 | 文件 | 使用方式 |
 |---|---|
 | `SKILL.md` | Agent 的入口，描述固定范围、源码复用、阶段检查及交付 |
-| `assets/PRD模板.md`、`项目确认单.md` | Agent 为本款填写，使用者确认差异 |
+| `assets/PRD模板.md`、`项目确认单.md` | Agent 为本款填写，维护已确认/建议/待答/暂缓/否决与续作入口，使用者回答关键差异 |
 | `assets/数值与主题模板.xlsx` | 六个数值页仅手改黄色 L 列；空白继承，合法 0 为显式覆盖 |
 | `assets/baseline.snapshot.json` | 数值基准，由工具采样，避免手动改写 |
 | `assets/theme-pack.template.json`、`素材替换清单.csv` | 主题、语言和资源映射；按实际等级、状态、入口补全 |
@@ -118,6 +137,8 @@ python scripts/init_variant.py --variant-id hospital-brawl --out ../hospital-bra
 ```
 
 此命令会复制 PRD、数值表、资源与批次模板及防复发清单，只创建策划目录，不克隆 Unity 工程。
+
+通常让Agent调用此脚本即可，不要求使用者填写命令。脚本本身不会弹出问卷；按需问答由读取本skill的Agent执行。已有策划目录应继续使用，不能重复初始化覆盖。
 
 导出填写后的表格，路径按实际情况调整：
 
