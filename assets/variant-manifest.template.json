@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "planning-template-not-build-system",
-  "variantId": "new-variant",
+  "variantId": null,
   "gameName": null,
   "confirmation": {
     "audience": "inherit-grocery-brawl",

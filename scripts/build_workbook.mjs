@@ -1,13 +1,67 @@
 // Requires @oai/artifact-tool from the Codex bundled dependency runtime.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { Workbook, SpreadsheetFile } from '@oai/artifact-tool';
+import { spawnSync } from 'node:child_process';
+import { Workbook, SpreadsheetFile, FileBlob } from '@oai/artifact-tool';
 
 const args=process.argv.slice(2);
 function option(key, fallback){ const i=args.indexOf(key); return i>=0?args[i+1]:fallback; }
 const baseline=option('--baseline',path.resolve(import.meta.dirname,'../assets/baseline.snapshot.json'));
 const output=option('--out',path.resolve(import.meta.dirname,'../assets/数值与主题模板.xlsx'));
 const previewDir=option('--previews',null);
+// Migrate the old template in place only at known example cells. Never rebuild user inputs.
+const input=option('--input',null);
+if(input){
+  if(!args.includes('--out') || path.resolve(input)===path.resolve(output)) throw Error('Use --out with a separate new file to preserve the original workbook');
+  try { await fs.access(output); throw Error('Output already exists; choose a new filename'); }
+  catch(error) { if(error.code!=='ENOENT') throw error; }
+  const wb=await SpreadsheetFile.importXlsx(await FileBlob.load(input));
+  const views=[['主题映射','B2:G15'],['项目确认','B2:E19'],['批次管理','B2:J10'],['使用说明','B2:E19']];
+  async function renderViews(prefix){
+    if(!previewDir)return;
+    await fs.mkdir(previewDir,{recursive:true});
+    for(const [sheetName,range] of views){
+      const blob=await wb.render({sheetName,range,scale:1,format:'png'});
+      await fs.writeFile(path.join(previewDir,`${prefix}-${sheetName}.png`),new Uint8Array(await blob.arrayBuffer()));
+    }
+  }
+  await renderViews('before');
+  const changes=[];
+  function replace(sheet,address,oldValue,newValue){
+    const range=wb.worksheets.getItem(sheet).getRange(address);
+    if(range.values[0][0]!==oldValue)return; // Preserve any user replacement.
+    if(newValue===null)range.clear({applyTo:'contents'});else range.values=[[newValue]];
+    changes.push({sheet,address,oldValue,newValue});
+  }
+  const recordedTheme=wb.worksheets.getItem('项目确认').getRange('D14').values[0][0];
+  if(recordedTheme==null || recordedTheme===''){
+    ['脉冲消毒器','空气净化器','微型驱动模块','虚构污染团','故障运送机器人','医院科室','应急供能核心','院内资历候选'].forEach((v,i)=>{
+      if(wb.worksheets.getItem('主题映射').getRange(`G${i+8}`).values[0][0]==='待用户确认')replace('主题映射',`E${i+8}`,v,null);
+    });
+  }
+  replace('主题映射','B2','超市改医院的主题映射示例','主题映射与确认');
+  replace('主题映射','E7','目标展示候选','目标展示名称');
+  replace('主题映射','B5','概念示例，正式题材和身份表达由用户确认；完整资源另行盘点。','目标名称由用户确认后填写，未确认留空；完整资源另行盘点。');
+  replace('项目确认','E14','医院为示例，尚未立项','由用户确定，未确认时留空');
+  replace('批次管理','B8','example-unconfirmed',null);
+  replace('批次管理','C8','医院示例',null);
+  replace('批次管理','I8','主题示例待定','待确定主题');
+  replace('使用说明','E11','示例不等于已确认；每个实际等级和状态须完整盘点','未确认的目标名称留空；每个实际等级和状态须完整盘点');
+  wb.recalculate();
+  await renderViews('after');
+  await fs.mkdir(path.dirname(output),{recursive:true});
+  const staged=`${output}.artifact-stage-${process.pid}.xlsx`;
+  try{
+    await (await SpreadsheetFile.exportXlsx(wb)).save(staged);
+    // Preserve unsupported WPS/Excel styles and other native objects from the original.
+    const preserved=spawnSync(option('--python','python'),[path.join(import.meta.dirname,'preserve_workbook_cells.py'),'--source',input,'--authored',staged],{input:JSON.stringify(changes),encoding:'utf8'});
+    if(preserved.error || preserved.status!==0)throw Error(`Native feature preservation failed: ${preserved.error ?? preserved.stderr}`);
+    await fs.rename(staged,output);
+  }finally{await fs.rm(staged,{force:true});}
+  if(previewDir)await fs.writeFile(path.join(previewDir,'changes.json'),JSON.stringify(changes,null,2));
+  console.log(JSON.stringify({input,output,changes}));
+  process.exit(0);
+}
 const snapshot=JSON.parse(await fs.readFile(baseline,'utf8'));
 const assetDir=path.resolve(import.meta.dirname,'../assets');
 const labels=JSON.parse(await fs.readFile(option('--labels',path.join(assetDir,'balance-labels.zh.json')),'utf8'));
@@ -63,7 +117,7 @@ const confirmationRows=[
  ['固定继承','目标人群','沿用Grocery Brawl','用户已确定，不再询问'],['固定继承','地区与语言','沿用Grocery Brawl','读取母版策略，不另猜测'],
  ['固定继承','玩法与产品系统','沿用Grocery Brawl','保持既定交互与机制'],['固定继承','平台类型','Android手机游戏','用户已确定，不再选平台'],
  ['固定继承','发行渠道','Google Play','沿用母版上架流程'],['固定继承','屏幕与输入','沿用母版','不重新选择方向和输入'],
- ['主题','游戏题材与名称',null,'医院为示例，尚未立项'],['母版','母版版本与差异',null,'记录commit与未提交差异清单'],
+ ['主题','游戏题材与名称',null,'由用户确定，未确认时留空'],['母版','母版版本与差异',null,'记录commit与未提交差异清单'],
  ['固定继承','商业化与服务','沿用Grocery Brawl','不重新设计广告账号等系统'],['交付记录','应用身份与服务绑定',null,'沿用接入方式，每款记录对应身份'],
  ['进度','首个完整样局日期',null,'按实际资源估算'],['差异确认','主题/素材/数值记录',null,'只记录本次换皮差异']
 ];
@@ -114,17 +168,17 @@ for(const name of names.filter(n=>snapshot.rows.some(r=>r.sheet===n))){
 }
 
 const themeRows=[
- ['武器','0','打价枪','脉冲消毒器','单体弹道与接触时刻','待用户确认'],
- ['武器','2','电风扇','空气净化器','方向范围控制','待用户确认'],
- ['组件','4','小电机','微型驱动模块','原配方关联','待用户确认'],
- ['怪物','0/1','大爷/大妈','虚构污染团','共享基础移动曲线','待用户确认'],
- ['首领','2','购物车战神','故障运送机器人','护盾与破甲本体','待用户确认'],
- ['地图','原地图ID','超市','医院科室','道路拓扑及部署合法性','待用户确认'],
- ['保护主体','原主体ID','保护主体','应急供能核心','终点扣血与胜负','待用户确认'],
- ['段位','原段位ID','超市段位','院内资历候选','原索引和解锁关系','待用户确认']
+ ['武器','0','打价枪',null,'单体弹道与接触时刻','待用户确认'],
+ ['武器','2','电风扇',null,'方向范围控制','待用户确认'],
+ ['组件','4','小电机',null,'原配方关联','待用户确认'],
+ ['怪物','0/1','大爷/大妈',null,'共享基础移动曲线','待用户确认'],
+ ['首领','2','购物车战神',null,'护盾与破甲本体','待用户确认'],
+ ['地图','原地图ID','超市',null,'道路拓扑及部署合法性','待用户确认'],
+ ['保护主体','原主体ID','保护主体',null,'终点扣血与胜负','待用户确认'],
+ ['段位','原段位ID','超市段位',null,'原索引和解锁关系','待用户确认']
 ];
-const theme=tableSheet('主题映射','超市改医院的主题映射示例',['分类','稳定ID','母版展示','目标展示候选','保留逻辑','确认状态'],themeRows,[18,18,24,30,46,24]);
-theme.getRange('B5').values=[['概念示例，正式题材和身份表达由用户确认；完整资源另行盘点。']];
+const theme=tableSheet('主题映射','主题映射与确认',['分类','稳定ID','母版展示','目标展示名称','保留逻辑','确认状态'],themeRows,[18,18,24,30,46,24]);
+theme.getRange('B5').values=[['目标名称由用户确认后填写，未确认留空；完整资源另行盘点。']];
 theme.getRange('E8:E15').format.fill='#FFF2CC';
 
 const categoryOrder=['武器与组件','怪物与首领','地图与地块','保护主体','界面与品牌','特效','音频','字体','本地化文案'];
@@ -161,7 +215,7 @@ supplement.getRange('B5').values=[['文件清单之外的补查任务。拆成�
 supplement.getRange('G8:H19').format.fill='#FFF2CC';
 
 const batch=tableSheet('批次管理','批次交付组合',['变体ID','主题','具体平台','母版版本','数值revision','主题版本','负责人','状态','产物与证据'],[
- ['example-unconfirmed','医院示例','Android / Google Play',null,null,null,null,'主题示例待定',null]
+ [null,null,'Android / Google Play',null,null,null,null,'待确定主题',null]
 ],[28,22,26,28,20,20,20,28,50]);
 batch.getRange('B5').values=[['同一Android与Google Play方案，各主题独立记录版本和证据。']];
 batch.getRange('E8:J8').format.fill='#FFF2CC';
@@ -170,7 +224,7 @@ const guideRows=[
  ['1','换皮定义','项目确认的差异项','人群及Google Play已固定，仅填主题、素材和数值'],
  ['2','手动调数值','六个数值页的L列','筛选固定ID和字段。空白继承K，合法0保留'],
  ['3','检查有效值','六个数值页的M/N列','M为有效值，N显示类型/范围；联动由导出器与母版校验'],
- ['4','主题替换','主题映射/素材清单','示例不等于已确认；每个实际等级和状态须完整盘点'],
+ ['4','主题替换','主题映射/素材清单','未确认的目标名称留空；每个实际等级和状态须完整盘点'],
  ['5','导出候选','scripts/export_balance.py','只写本地候选及差异，不修改游戏或发布后台'],
  ['6','运行验收','PRD模板第11节','用母版完整解析与Catalog，再测开发包和目标设备'],
  ['7','批次与回退','批次管理/variant-manifest','记录组合哈希、独立身份、测试证据和上一有效版本'],
@@ -190,11 +244,11 @@ for(const name of ['项目确认','主题映射','素材清单','素材补查','
 }
 workbook.recalculate();
 const weaponSheet=sheets['武器数值'];
-const input='L8', actual='M8';
+const inputCell='L8', actual='M8';
 const original=weaponSheet.getRange(actual).values[0][0];
-weaponSheet.getRange(input).values=[[original+1]];
+weaponSheet.getRange(inputCell).values=[[original+1]];
 if(weaponSheet.getRange(actual).values[0][0]!==original+1) throw Error('Live override formula failed');
-weaponSheet.getRange(input).clear({applyTo:'contents'});
+weaponSheet.getRange(inputCell).clear({applyTo:'contents'});
 workbook.recalculate();
 if(weaponSheet.getRange(actual).values[0][0]!==original) throw Error('Blank inheritance formula failed');
 const errors=await workbook.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!',options:{useRegex:true,maxResults:20},maxChars:2000});

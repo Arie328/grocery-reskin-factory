@@ -46,28 +46,29 @@ git clone https://github.com/Arie328/grocery-reskin-factory.git "$HOME/.codex/sk
 最少只需告诉Agent要做什么主题；不必先填写PRD或整理好全部素材：
 
 ```text
-使用 $grocery-reskin-factory，做一个医院主题的团队新游戏。
+使用 $grocery-reskin-factory，基于 Grocery Brawl 准备一个团队新游戏。
+主题还没确定，请先整理母版和素材清单，问我最关键的主题问题。
 请先读取已有信息，关键缺口才问，其他给建议并推进。
 ```
 
-主题完全没定也可以先说“帮我选一个适合母版的主题”；Agent会给可实现的方向供选择。医院只是示例，不会因为模板里出现过就自动立项。
+主题完全没定也可以先说“帮我选一个适合母版的主题”；Agent会给可实现的方向供选择。正式主题、游戏名、目标展示名称和主题ID在确认前保持空白，建议单独记录，不代选或预填。
 
 信息比较齐时可以这样调用：
 
 ```text
 使用 $grocery-reskin-factory。
 
-基于默认 Grocery Brawl 源码制作医院主题变体，游戏名暂定《医院大乱斗》。
-采用明亮卡通风格，已有素材在 D:/MyAssets/Hospital。
+基于默认 Grocery Brawl 源码准备主题变体，读取我的已有项目确认记录。
+将我已确认的主题与素材目录写入本款文件，尚未确认的目标内容留空。
 先保持母版数值，生成本款 PRD、完整素材替换清单、数值表和防复发清单，
 再基于原工程实施。缺少的素材先列出来。
 ```
 
-医院只是示例；实际题材由使用者指定。Agent 应读取源码、整理文件并落实差异，使用者主要决定主题、确认素材效果及修改需要调整的数值，无须手动重填所有模板。
+实际题材由使用者指定，或由使用者明确委托Agent决定。Agent 应读取源码、整理文件并落实差异，使用者主要决定主题、确认素材效果及修改需要调整的数值，无须手动重填所有模板。
 
 ## 缺信息时会怎样问
 
-默认**关键缺口才问，其他先给建议并推进**。Agent先读当前聊天、已有项目记录与相关源码；已确定的人群、Android/Google Play、玩法和接入方案不再问。通常一次只问1个最关键的问题，必要时最多3个同阶段问题，并给具体推荐及取舍。暂定名称、数值先继承、技术规格及安全输出目录由Agent处理。
+默认**关键缺口才问，其他先给建议并推进**。Agent先读当前聊天、已有项目记录与相关源码；已确定的人群、Android/Google Play、玩法和接入方案不再问。通常一次只问1个最关键的问题，必要时最多3个同阶段问题，并给具体推荐及取舍。未确认的新名称留空，候选建议单独记录；数值先继承、技术规格及安全输出目录由Agent处理。
 
 Codex环境支持且用途/模式允许时使用结构化问答；没有选择框时用简短聊天问题，非交互任务则记录待答及可继续项。Skill不要求安装问答插件或切换模式，也不保证所有环境的弹窗一致。素材查找/生成、私有素材外传及额外费用按实际授权处理，预选项、沉默或空回复都不算允许。
 
@@ -174,7 +175,7 @@ Firebase/后台、Unity组织和签名策略可以按团队既定方案共享，
 生成一套新策划文件；输出目录必须尚不存在：
 
 ```sh
-python scripts/init_variant.py --variant-id hospital-brawl --out ../hospital-brawl-planning
+python scripts/init_variant.py --variant-id my-new-game --out ../my-new-game-planning
 ```
 
 此命令会复制 PRD、数值表、资源与批次模板及防复发清单，只创建策划目录，不克隆 Unity 工程。
@@ -184,7 +185,7 @@ python scripts/init_variant.py --variant-id hospital-brawl --out ../hospital-bra
 导出填写后的表格，路径按实际情况调整：
 
 ```sh
-python scripts/export_balance.py ../hospital-brawl-planning/数值与主题模板.xlsx --baseline ../hospital-brawl-planning/baseline.snapshot.json --revision 101 --out ../hospital-brawl-planning/candidate/battle_balance_json.json --project /path/to/GroceryBrawlUnityProject
+python scripts/export_balance.py ../my-new-game-planning/数值与主题模板.xlsx --baseline ../my-new-game-planning/baseline.snapshot.json --revision 101 --out ../my-new-game-planning/candidate/battle_balance_json.json --project /path/to/GroceryBrawlUnityProject
 ```
 
 导出产生本地候选和差异报告，不会直接修改 Unity 或发布线上参数。接入前仍需母版解析器、完整 Catalog 及运行验证。详细语义见[数值工作流](references/数值工作流.md)。重建 XLSX 的 `build_workbook.mjs` 依赖 Codex 提供的 `@oai/artifact-tool`，具体环境准备见该文档；日常改表与 Python 导出不依赖 Node。

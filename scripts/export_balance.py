@@ -114,7 +114,11 @@ def export(workbook,baseline,revision,out,project=None,replace=False):
             if key in seen: raise ValueError(f'{where}: duplicate content key {key}')
             seen.add(key); spec=expected[key]
             for col,field in [('H','min'),('I','max'),('K','base')]:
-                if numeric(val(col),where)!=spec[field]: raise ValueError(f'{where}: immutable {field} changed; edit L only')
+                stored=numeric(val(col),where)
+                # Excel/WPS save numeric cells with 15 significant decimal digits.
+                # Accept only that exact serialization of K; snapshot stays authoritative.
+                rounded_base=field=='base' and stored==float(format(spec[field],'.15g'))
+                if stored!=spec[field] and not rounded_base: raise ValueError(f'{where}: immutable {field} changed; edit L only')
             if val('J')!=('是' if spec['integer'] else '否'): raise ValueError(f'{where}: integer definition changed')
             override=val('L')
             if override in [None,''] and not isinstance(override,bool): continue

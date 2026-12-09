@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "status": "planning-template-not-runtime-loader",
-  "themeId": "new-theme",
-  "version": "0.1.0",
-  "displayName": "待用户确认",
+  "themeId": null,
+  "version": null,
+  "displayName": null,
   "compatibleCore": {
     "commit": null,
     "dirtyManifestSha256": null

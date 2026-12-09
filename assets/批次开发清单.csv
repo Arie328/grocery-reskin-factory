@@ -1,2 +1,2 @@
-variant_id,theme_id,platform_class,specific_host,audience_confirmation,core_version,theme_version,balance_revision,platform_profile,locale,owner,status,artifact,evidence,rollback
-example-unconfirmed,hospital-example,手机游戏,Android Google Play,继承Grocery Brawl已固定,,,,,zh-Hans,,策划示例未立项,,,
+﻿variant_id,theme_id,platform_class,specific_host,audience_confirmation,core_version,theme_version,balance_revision,platform_profile,locale,owner,status,artifact,evidence,rollback
+,,手机游戏,Android Google Play,继承Grocery Brawl已固定,,,,,zh-Hans,,待确定主题,,,
