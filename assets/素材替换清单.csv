@@ -1,0 +1,13 @@
+category,logical_id,level,state,locale,old_reference,new_name,new_resource,dimensions_ppu_pivot,event_timing,license_source,owner,status,evidence
+weapon,0,1,icon,zh-Hans,打价枪图标,待确认医院示例脉冲消毒器,,按母版实测,不适用,,,待制作,
+weapon,0,1,attack,zh-Hans,打价枪攻击动作,,,按母版实测,保留发射与命中,,,待制作,
+monster,2,,armored,zh-Hans,购物车Boss护盾阶段,待确认医院示例故障运送机器人,,按母版实测,保留护盾与破甲,,,待制作,
+monster,2,,unarmored,zh-Hans,购物车Boss本体阶段,,,按母版实测,保留本体阶段,,,待制作,
+map,,,background,zh-Hans,超市地图,待确认科室地图,,原道路拓扑,贴图不改变路线,,,待制作,
+objective,,,all,zh-Hans,保护主体,待确认供能核心,,按母版实测,保留终点扣血,,,待制作,
+vfx,,,all,,攻击与受击特效,,,按母版实测,由逻辑事件驱动,,,待盘点,
+audio,,,all,,音效与音乐,,,填写格式响度,保留反馈时机,,,待盘点,
+ui,,,all,zh-Hans,全部可达页面,,,填写适配规格,包括异常页,,,待盘点,
+text,,,all,zh-Hans,教程图鉴提示名称,,,使用语言键,保留逻辑ID,,,待盘点,
+brand,,,all,zh-Hans,Logo图标启动商店素材,,,按渠道规格,不适用,,,待盘点,
+font,,,all,zh-Hans,字体,,,填写字形范围,不适用,,,待盘点,

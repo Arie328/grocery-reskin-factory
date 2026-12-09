@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grocery Brawl 批量换皮开发"
+  short_description: "从可访问的Grocery Brawl源码直接派生工程，仅修改主题、素材和数值。"
+  default_prompt: "使用 $grocery-reskin-factory，基于我提供的 Grocery Brawl 源码直接派生工程并复用已有代码，沿用既定产品方案和 Google Play 发行，仅修改主题、素材和数值，生成差异 PRD、源码复用清单与换皮计划。"

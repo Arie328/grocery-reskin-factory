@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "planning-template-not-build-system",
+  "variantId": "new-variant",
+  "gameName": null,
+  "confirmation": {
+    "audience": "inherit-grocery-brawl",
+    "platformClass": "mobile",
+    "specificHost": "Android / Google Play",
+    "productDecisions": "fixed-by-user-in-this-conversation",
+    "record": "项目确认单.md"
+  },
+  "core": {
+    "sourceAccessRequired": true,
+    "localProjectPath": null,
+    "reuseMode": "derive-from-existing-grocery-source",
+    "reuseReport": "PRD.md",
+    "baselineEvidence": null,
+    "repository": "http://git.20hn.cn/qinxin-app/GroceryBrawl.git",
+    "commit": null,
+    "dirtyManifest": null,
+    "unityVersion": null
+  },
+  "theme": {
+    "id": null,
+    "version": null,
+    "manifest": "theme-pack.json",
+    "sha256": null
+  },
+  "balance": {
+    "profileId": null,
+    "revision": null,
+    "workbook": "数值与主题模板.xlsx",
+    "baseline": "baseline.snapshot.json",
+    "candidate": null,
+    "sha256": null
+  },
+  "platform": {
+    "profileId": "inherit-grocery-android-google-play",
+    "version": null,
+    "orientation": "inherit-core",
+    "inputs": [
+      "inherit-core-touch"
+    ],
+    "minimumDevice": null,
+    "capabilityReport": null
+  },
+  "identity": {
+    "applicationId": null,
+    "saveNamespace": null,
+    "backendEnvironment": null,
+    "leaderboardSpace": null,
+    "adsPlacementRef": null,
+    "iapProductRef": null,
+    "remoteConfigSpace": null,
+    "signingSecretRef": null
+  },
+  "budget": {
+    "startupSeconds": null,
+    "targetFps": null,
+    "peakMemoryMb": null,
+    "packageMb": null
+  },
+  "evidence": {
+    "source": null,
+    "editor": null,
+    "artifact": null,
+    "targetDeviceOrHost": null,
+    "liveService": null,
+    "userAcceptance": null
+  },
+  "rollback": {
+    "previousManifest": null,
+    "newBalanceRevisionRequired": true,
+    "saveMigrationPlan": null
+  },
+  "allowedChanges": [
+    "theme",
+    "assets",
+    "balance"
+  ],
+  "inheritFromCore": [
+    "audience",
+    "gameplay",
+    "screen-and-input",
+    "product-systems",
+    "monetization",
+    "service-integration",
+    "google-play-release-workflow"
+  ],
+  "regression": {
+    "checklist": "验收与防复发清单.md",
+    "coverageInventory": null,
+    "evidenceIndex": null,
+    "baselineIssues": null,
+    "status": "not-run"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "status": "planning-template-not-runtime-loader",
+  "themeId": "new-theme",
+  "version": "0.1.0",
+  "displayName": "待用户确认",
+  "compatibleCore": {
+    "commit": null,
+    "dirtyManifestSha256": null
+  },
+  "style": {
+    "reference": null,
+    "palette": [],
+    "perspective": null,
+    "assetSpec": null
+  },
+  "locales": [],
+  "slotKeyPattern": "category/id/level/state/locale",
+  "mappings": [
+    {
+      "category": "weapon",
+      "id": "0",
+      "level": 1,
+      "state": "icon",
+      "displayNameKey": "weapon.0.name",
+      "resource": null,
+      "pivot": null,
+      "pixelsPerUnit": null,
+      "licenseRecord": null,
+      "status": "待制作"
+    },
+    {
+      "category": "weapon",
+      "id": "0",
+      "level": 1,
+      "state": "attack",
+      "resource": null,
+      "durationSeconds": null,
+      "eventBinding": "保留母版发射与命中事件",
+      "status": "待制作"
+    },
+    {
+      "category": "monster",
+      "id": "2",
+      "state": "armored",
+      "resource": null,
+      "status": "待制作"
+    },
+    {
+      "category": "monster",
+      "id": "2",
+      "state": "unarmored",
+      "resource": null,
+      "status": "待制作"
+    }
+  ],
+  "inventory": "素材替换清单.csv",
+  "coverage": {
+    "requiredSlots": null,
+    "resolvedSlots": null,
+    "runtimeVerifiedSlots": null,
+    "inventoryDimensions": [
+      "category",
+      "id",
+      "level",
+      "state",
+      "displayEntry",
+      "locale"
+    ]
+  },
+  "releasePolicy": {
+    "allowMissingSlots": false,
+    "allowOldThemeFallback": false
+  },
+  "note": "示例不代表全量；locales由选定母版解析填写。按实际引用补齐等级/状态/入口，能力映射记录攻击分支、阵营、锚点与逻辑时序。仅规划格式，非已实现加载器。",
+  "localePolicy": {
+    "inheritFromCore": true,
+    "resolvedLocalesSource": null,
+    "defaultLocale": null,
+    "fallbackLocale": null,
+    "remoteContentCoverage": null,
+    "terminologyRecord": null,
+    "semanticReviewRecord": null,
+    "fontCoverageRecord": null
+  },
+  "abilityPresentationBindings": []
+}
