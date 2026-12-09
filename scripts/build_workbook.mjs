@@ -9,8 +9,13 @@ const baseline=option('--baseline',path.resolve(import.meta.dirname,'../assets/b
 const output=option('--out',path.resolve(import.meta.dirname,'../assets/数值与主题模板.xlsx'));
 const previewDir=option('--previews',null);
 const snapshot=JSON.parse(await fs.readFile(baseline,'utf8'));
+const assetDir=path.resolve(import.meta.dirname,'../assets');
+const labels=JSON.parse(await fs.readFile(option('--labels',path.join(assetDir,'balance-labels.zh.json')),'utf8'));
+const inventory=JSON.parse(await fs.readFile(option('--inventory',path.join(assetDir,'asset-inventory.snapshot.json')),'utf8'));
+const sectionLabels={weapons:'武器与组件',monsters:'怪物与首领',ai:'电脑对手强度',aiProgression:'电脑对手成长',rules:'全局规则',waves:'波次配置'};
+for(const r of snapshot.rows) if(!labels[r.field]) throw Error(`Missing Chinese description: ${r.field}`);
 const workbook=Workbook.create();
-const names=['项目确认','武器数值','怪物数值','AI强度','AI成长','经济与规则','波次节奏','主题映射','素材清单','批次管理','START.HERE'];
+const names=['项目确认','武器数值','怪物数值','AI强度','AI成长','经济与规则','波次节奏','主题映射','素材清单','素材补查','批次管理','使用说明'];
 const sheets=Object.fromEntries(names.map(n=>[n,workbook.worksheets.add(n)]));
 const font='Helvetica Neue';
 const headers=['分类','固定ID','名称','字段','数组下标','单位','最小值','最大值','整数','包内基准','手填覆盖','有效值','输入检查','说明'];
@@ -79,7 +84,10 @@ for(const name of names.filter(n=>snapshot.rows.some(r=>r.sheet===n))){
   row(sheet,7,headers);
   records.forEach((r,i)=>{
     const n=i+8;
-    row(sheet,n,[r.section,r.id,r.name,r.field,r.index,r.unit,r.min,r.max,r.integer?'是':'否',r.base,null,null,null,r.label]);
+    const [label,unit,advice]=labels[r.field];
+    const indexNote=r.index<0?'':r.field.endsWith('ByMajorRank')?`对应第${r.index+1}个大段位（索引${r.index}）。`:`对应数组第${r.index+1}项（索引${r.index}）。`;
+    const objectName=['ai','aiProgression'].includes(r.section)?`第${Number(r.id)+1}个大段位（索引${r.id}）`:r.section==='waves'?`配置第${Number(r.id)+1}波（索引${r.id}）`:r.name;
+    row(sheet,n,[sectionLabels[r.section],r.id,objectName,label,r.index,unit,r.min,r.max,r.integer?'是':'否',r.base,null,null,null,indexNote+advice]);
     sheet.getRange(`M${n}`).formulas=[[`=IF(L${n}="",K${n},L${n})`]];
     sheet.getRange(`N${n}`).formulas=[[`=IF(L${n}="","继承基准",IF(COUNT(L${n})<>1,"请输入数值",IF(OR(L${n}<H${n},L${n}>I${n}),"超出范围",IF(AND(J${n}="是",L${n}<>INT(L${n})),"需要整数","可导出"))))`]];
     sheet.getRange(`L${n}`).dataValidation={rule:{type:r.integer?'whole':'decimal',operator:'between',formula1:r.min,formula2:r.max}};
@@ -87,9 +95,13 @@ for(const name of names.filter(n=>snapshot.rows.some(r=>r.sheet===n))){
   const table=sheet.tables.add(`B7:O${last}`,true,`Balance${tableIndex++}`);
   table.style='TableStyleLight1';
   table.showBandedRows=false;
-  const widths=[13,10,23,48,12,26,14,16,9,16,16,16,17,42];
+  const widths=[17,10,27,36,12,23,13,13,9,15,15,15,17,62];
   widths.forEach((w,i)=>sheet.getRangeByIndexes(0,i+1,last,1).format.columnWidth=w);
   heading(sheet,'B7:O7');
+  sheet.getRange('B7:O7').format.rowHeight=28;
+  sheet.getRange(`B8:O${last}`).format.wrapText=true;
+  sheet.getRange(`B8:O${last}`).format.rowHeight=42;
+  sheet.getRange(`F8:F${last}`).format.numberFormat='[<0]"不适用";0';
   sheet.getRange(`L8:L${last}`).format.fill='#FFF2CC';
   sheet.getRange(`L8:L${last}`).format.font.color='#1E4B8F';
   sheet.getRange(`M8:M${last}`).format.fill='#EDF3F6';
@@ -102,37 +114,51 @@ for(const name of names.filter(n=>snapshot.rows.some(r=>r.sheet===n))){
 }
 
 const themeRows=[
- ['weapon','0','打价枪','脉冲消毒器','单体弹道与接触时刻','待用户确认'],
- ['weapon','2','电风扇','空气净化器','方向范围控制','待用户确认'],
- ['component','4','小电机','微型驱动模块','原配方关联','待用户确认'],
- ['monster','0/1','大爷/大妈','虚构污染团','共享基础移动曲线','待用户确认'],
- ['monster','2','购物车战神','故障运送机器人','护盾与破甲本体','待用户确认'],
- ['map','原地图ID','超市','医院科室','道路拓扑及部署合法性','待用户确认'],
- ['objective','原主体ID','保护主体','应急供能核心','终点扣血与胜负','待用户确认'],
- ['progress','原段位ID','超市段位','院内资历候选','原索引和解锁关系','待用户确认']
+ ['武器','0','打价枪','脉冲消毒器','单体弹道与接触时刻','待用户确认'],
+ ['武器','2','电风扇','空气净化器','方向范围控制','待用户确认'],
+ ['组件','4','小电机','微型驱动模块','原配方关联','待用户确认'],
+ ['怪物','0/1','大爷/大妈','虚构污染团','共享基础移动曲线','待用户确认'],
+ ['首领','2','购物车战神','故障运送机器人','护盾与破甲本体','待用户确认'],
+ ['地图','原地图ID','超市','医院科室','道路拓扑及部署合法性','待用户确认'],
+ ['保护主体','原主体ID','保护主体','应急供能核心','终点扣血与胜负','待用户确认'],
+ ['段位','原段位ID','超市段位','院内资历候选','原索引和解锁关系','待用户确认']
 ];
 const theme=tableSheet('主题映射','超市改医院的主题映射示例',['分类','稳定ID','母版展示','目标展示候选','保留逻辑','确认状态'],themeRows,[18,18,24,30,46,24]);
 theme.getRange('B5').values=[['概念示例，正式题材和身份表达由用户确认；完整资源另行盘点。']];
 theme.getRange('E8:E15').format.fill='#FFF2CC';
 
-const inventoryRows=[
- ['weapon/0/1/icon','武器','1级图标',null,'母版实测规格','不适用',null,'待制作'],
- ['weapon/0/1/attack','武器','1级攻击',null,'帧数/时长/pivot','保留发射命中',null,'待制作'],
- ['monster/2/armored','Boss','护盾阶段',null,'母版实测规格','保留破甲事件',null,'待制作'],
- ['monster/2/unarmored','Boss','本体阶段',null,'母版实测规格','保留本体机制',null,'待制作'],
- ['map/all','地图','全部开放地图',null,'原道路拓扑','保留终点',null,'待盘点'],
- ['ui/all','UI','所有可达页面',null,'各分辨率适配','含异常和离线',null,'待盘点'],
- ['vfx/all','特效','攻击受击等全部',null,'规格逐项填写','由逻辑事件驱动',null,'待盘点'],
- ['audio/all','音频','音乐与反馈',null,'格式/响度','暂停恢复和命中',null,'待盘点'],
- ['text/all','文案','教程图鉴名称提示',null,'语言与键','稳定ID',null,'待盘点'],
- ['brand/all','品牌','Logo启动图标商店',null,'按具体渠道','不适用',null,'待盘点'],
- ['font/all','字体','文字覆盖',null,'字形与授权','不适用',null,'待盘点']
-];
-const inv=tableSheet('素材清单','主题素材替换与验收清单',['资源槽位','分类','覆盖范围','新资源路径','规格','事件约束','授权来源','制作状态'],inventoryRows,[32,14,32,42,28,30,30,18]);
-inv.getRange('B5').values=[['此表是盘点起点；按实际ID、等级、状态、语言拆分后才能计算覆盖率。']];
-inv.getRange('E8:E18').format.fill='#FFF2CC';
-inv.getRange('H8:I18').format.fill='#FFF2CC';
-inv.getRange('I8:I18').dataValidation={rule:{type:'list',values:['待盘点','待制作','待导入','待验证','已验收','不适用']}};
+const categoryOrder=['武器与组件','怪物与首领','地图与地块','保护主体','界面与品牌','特效','音频','字体','本地化文案'];
+const assetRows=[...inventory.rows].sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category)||a.source.localeCompare(b.source));
+const inventoryRows=assetRows.map(r=>[r.category,r.name,r.source,r.replacement,r.spec,r.constraint,r.license,r.status,r.runtime,
+  r.serializedRefCount?`查到${r.serializedRefCount}处引用。首处：${r.evidence.split('；')[0].replace('序列化引用：','')}。完整引用另查源码。`:r.evidence,r.slot]);
+const inv=tableSheet('素材清单','素材替换清单（按实际资源文件）',['分类','中文名称与用途','原资源路径','新资源路径','原规格','替换约束','授权来源','制作状态','运行验收','引用证据','固定槽位'],inventoryRows,[17,34,56,36,34,48,28,22,18,62,58]);
+inv.getRange('B5').values=[[`已定位 ${assetRows.length} 个候选文件。可筛选分类和状态，每个文件单独填写新路径。文件数不是替换完成率。`]];
+inv.getRange('B6').values=[[`来源：asset-inventory.snapshot.json，${inventory.capturedAt}本地静态扫描。制作源稿、编辑器和暂存目录另计。`]];
+const invLast=inventoryRows.length+7;
+inv.getRange(`E8:E${invLast}`).format.fill='#FFF2CC';
+inv.getRange(`H8:J${invLast}`).format.fill='#FFF2CC';
+inv.getRange(`I8:I${invLast}`).dataValidation={rule:{type:'list',values:['待确认是否替换','沿用待核权','待制作','待导入','待验证','已验收','不适用']}};
+inv.getRange(`J8:J${invLast}`).dataValidation={rule:{type:'list',values:['未验证','通过','失败','不适用']}};
+const invTable=inv.tables.add(`B7:L${invLast}`,true,'AssetInventory');invTable.style='TableStyleLight1';invTable.showBandedRows=false;
+inv.freezePanes.freezeColumns(3);
+
+const supplementRows=[
+ ['武器','每个道具ID及1至最高等级','图标、棋盘主体、攻击姿态、弹体、命中、过热休息','GameAssets.Item / AttackFrame及各分库','一个贴图可能有多张切片或被多个等级复用'],
+ ['怪物','每种怪物及首领阶段','头像、行走、受击、死亡、护盾、破甲、召唤、技能','GameAssets.Shopper / BattleMonsterArt','逐技能核对，不能只换头像'],
+ ['地图','每张开放地图及保护主体','背景、道路、部署格、未开格、终点、受击与死亡','MapThemeArt及地图配置','保留拓扑和合法格位'],
+ ['界面','登录、首页、段位、准备、战斗、结算','背景、按钮、边框、道具格、图标及反馈','相关场景、预制体及C#绘制入口','同时检查低分辨率、安全区和长文字'],
+ ['界面','商店、图鉴、合成、装备、任务与成就','锁定、空态、已领取、不可购买等状态','运行页面与Resources加载键','实际页面存在性和触达路径由Agent查源确认'],
+ ['异常状态','加载、离线、失败、重试、弹窗','进度、断网、取消返回、广告等待失败','启动及各业务异常入口','缺页不能由主页面截图代替'],
+ ['代码绘制','程序UI、代码特效、材质参数','颜色、形状、线条、文字、镜头与震动','相关C#、Shader与组件参数','不一定有独立图片，须记录具体代码字段'],
+ ['音频','音乐和所有交互反馈','购买、合成、升级、发射、命中、胜负、奖励','音频路由、事件与混音器','文件存在不等于事件已触发'],
+ ['文案与字体','全部继承语言及字符覆盖','名称、教程、提示、错误、图鉴与字体回退','本地化键、硬编码检索与运行画面','保持语言策略，逐语言检查溢出和缺字'],
+ ['品牌与商店','启动、应用图标和渠道素材','自适应图标各层、Logo、商店截图、主图、说明','PlayerSettings及商店后台素材清单','不复用母版品牌；后台图不一定在源码Assets里'],
+ ['共享素材','多处复用的同一资源','各引用位置是否都要变化','素材清单的引用证据及调用链','避免改一处导致其他主题入口误变'],
+ ['源目录之外','插件内资源、场景、远程或其他目录','用户指定来源及运行时拉取的主题内容','按实际工程扩展扫描根目录','默认扫描目录之外不宣称覆盖完成']
+].map(r=>[...r,'待补查',null]);
+const supplement=tableSheet('素材补查','需按运行入口补查的逻辑槽位',['分类','对象范围','必须核对的表现','定位入口','验收要求','状态','本款路径与证据'],supplementRows,[17,34,58,48,60,18,55]);
+supplement.getRange('B5').values=[['文件清单之外的补查任务。拆成实际ID、等级、状态、页面和语言后，才建立本款验收分母。']];
+supplement.getRange('G8:H19').format.fill='#FFF2CC';
 
 const batch=tableSheet('批次管理','批次交付组合',['变体ID','主题','具体平台','母版版本','数值revision','主题版本','负责人','状态','产物与证据'],[
  ['example-unconfirmed','医院示例','Android / Google Play',null,null,null,null,'主题示例待定',null]
@@ -149,16 +175,18 @@ const guideRows=[
  ['6','运行验收','PRD模板第11节','用母版完整解析与Catalog，再测开发包和目标设备'],
  ['7','批次与回退','批次管理/variant-manifest','记录组合哈希、独立身份、测试证据和上一有效版本'],
  ['来源','包内本地快照',snapshot.captured_at,'47个道具、17个怪物条目、9大段AI；完整哈希见快照'],
+ ['素材','文件盘点与逻辑补查',`${assetRows.length}个候选文件，12类补查任务`,'素材清单填写新路径、来源和状态。素材补查补齐每个等级、状态、页面与语言。'],
+ ['素材','分类数量','按文件计数',categoryOrder.map(c=>`${c}${inventory.counts[c]??0}`).join('，')],
  ['边界','覆盖范围','现有可覆盖字段','体力/局外等未接入项需另做映射；纸面DPS非实测'],
  ['边界','当前交付','skill/PRD/表格/离线导出','ThemePack运行加载和批量构建系统仍需实现']
 ];
-const guide=tableSheet('START.HERE','Start here | For your agent (and you)',['步骤','操作','入口','完成条件'],guideRows,[16,26,40,86]);
+const guide=tableSheet('使用说明','从这里开始：修改数值和替换素材',['步骤','操作','入口','完成条件'],guideRows,[16,26,40,86]);
 guide.getRange('B5').values=[['Grocery Brawl 固定玩法批量换皮开发模板']];
 guide.tabColor='#77939F';
-for(const name of ['项目确认','主题映射','素材清单','批次管理','START.HERE']){
+for(const name of ['项目确认','主题映射','素材清单','素材补查','批次管理','使用说明']){
   const sheet=sheets[name];
   const last=Number(extents[name].replace(/\D/g,''));
-  sheet.getRange(`B8:${extents[name]}`).format.rowHeight=28;
+  sheet.getRange(`B8:${extents[name]}`).format.rowHeight=['素材清单','素材补查'].includes(name)?56:28;
 }
 workbook.recalculate();
 const weaponSheet=sheets['武器数值'];
@@ -174,7 +202,7 @@ console.log(errors.ndjson);
 if(previewDir){
   await fs.mkdir(previewDir,{recursive:true});
   for(const name of names){
-    const range=snapshot.rows.some(r=>r.sheet===name)?'B2:N15':`B2:${extents[name]}`;
+    const range=snapshot.rows.some(r=>r.sheet===name)?'B2:O15':name==='素材清单'?'B2:L15':`B2:${extents[name]}`;
     const preview=await workbook.render({sheetName:name,range,scale:1,format:'png'});
     await fs.writeFile(path.join(previewDir,`${name}.png`),new Uint8Array(await preview.arrayBuffer()));
   }

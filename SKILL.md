@@ -79,7 +79,7 @@ Android与Google Play为固定交付目标，不再引入电脑或小游戏选�
 
 可用 `python scripts/init_variant.py --variant-id my-game --out '新的策划目录'` 复制一套模板。它只创建策划文件夹，不克隆工程，已继承固定产品方案。
 
-数值：读取 [数值工作流](references/数值工作流.md)。复制 `assets/数值与主题模板.xlsx` 和 `assets/baseline.snapshot.json` 到变体目录，用户在六个数值页L列修改覆盖值。保留K列基准，按ID/字段筛选。接入前对照当前源码重采样；附带快照只代表采样时的包内数据。
+数值：读取 [数值工作流](references/数值工作流.md)。复制 `assets/数值与主题模板.xlsx`、基准与中文字段映射到变体目录，用户在六个数值页L列修改覆盖值。B/E展示中文分类与指标，O解释用途、单位及调整影响，导出仍用母版内部键。保留K列基准和固定ID，按中文指标筛选。附带快照只代表采样时的包内数据；接入前核对所选源码，必要时重采样并同步重建，不覆盖用户已有表格或清空其L列。
 
 ```powershell
 python scripts/capture_baseline.py --project '母版路径' --out '新基准快照路径'
@@ -88,7 +88,7 @@ python scripts/export_balance.py '变体数值表.xlsx' --baseline 'baseline.sna
 
 重采样后表格须同步重建，不配用旧表。导出仅产生本地候选与差异。使用母版 `BattleBalanceConfig.Parse`、完整Catalog（全部45档段位/开放地图）验证后，才进入开发包。新对局捕获版本快照，局中不换参数。记录包内、缓存、远程实际优先级及最终有效revision/hash。
 
-主题：读取 [主题与平台规范](references/主题与平台规范.md)，用 [主题包模板](assets/theme-pack.template.json) 和 [素材清单](assets/素材替换清单.csv) 建立全量替换计划。医院仅示例，用户确认后才作为正式题材。不得通过全局字符串替换重命名C#命名空间、Resources路径或存档键。
+主题：读取 [主题与平台规范](references/主题与平台规范.md)，用 [主题包模板](assets/theme-pack.template.json) 和 [素材清单](assets/素材替换清单.csv) 建立替换计划。附带资源快照为当时本地源码的1366个候选文件，不能当作所有版本的完整槽位。每款按实际源码重新盘点并在工作簿“素材补查”拆出等级、状态、动态加载、程序表现和商店素材；只有实际可达逻辑槽位能作为验收分母。医院仅示例，用户确认后才作为正式题材。不得通过全局字符串替换重命名C#命名空间、Resources路径或存档键。
 
 批次：每款一份 [变体清单](assets/variant-manifest.template.json)，维护 [批次表](assets/批次开发清单.csv)。可直接派生完整工程，或沿用团队已有共享代码方式；均记录母版来源和差异，避免重复开发与修复丢失。主题/数值/每款发布身份各有版本及哈希。母版修复先跑代表变体，再按依赖矩阵回归，不把一款通过写成整批通过。
 

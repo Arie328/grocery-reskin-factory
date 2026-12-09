@@ -13,6 +13,7 @@ from pathlib import Path
 NS={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
     'r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
 HEADERS=['分类','固定ID','名称','字段','数组下标','单位','最小值','最大值','整数','包内基准','手填覆盖','有效值','输入检查','说明']
+SECTION_LABELS={'weapons':'武器与组件','monsters':'怪物与首领','ai':'电脑对手强度','aiProgression':'电脑对手成长','rules':'全局规则','waves':'波次配置'}
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -65,6 +66,17 @@ def numeric(value,where):
 
 def export(workbook,baseline,revision,out,project=None,replace=False):
     snapshot=json.loads(Path(baseline).read_text(encoding='utf-8-sig'))
+    # Accept both legacy machine labels and the Chinese display workbook. IDs and
+    # array indices remain stable; localized labels never become payload keys.
+    labels=json.loads((Path(__file__).resolve().parents[1]/'assets/balance-labels.zh.json').read_text(encoding='utf-8-sig'))
+    section_aliases={v:k for k,v in SECTION_LABELS.items()}
+    field_aliases={}
+    for spec in snapshot['rows']:
+        field=spec['field']
+        if field not in labels: raise ValueError(f'Missing Chinese field definition: {field}')
+        alias=(spec['section'],labels[field][0])
+        if alias in field_aliases and field_aliases[alias]!=field: raise ValueError(f'Ambiguous Chinese field: {alias}')
+        field_aliases[alias]=field
     if not 1<=revision<=2147483647: raise ValueError('revision outside client integer range')
     if project:
         for item in snapshot['files'].values():
@@ -95,7 +107,9 @@ def export(workbook,baseline,revision,out,project=None,replace=False):
                 if cells.get(c,(None,False))[1]: raise ValueError(f'{sheet_name}!{c}{number}: formulas not allowed in source/input fields')
             index=numeric(val('F'),where)
             if index!=int(index): raise ValueError(f'{where}: invalid array index')
-            key=(str(val('B')),str(val('C')),str(val('E')),int(index))
+            section=section_aliases.get(str(val('B')),str(val('B')))
+            field=field_aliases.get((section,str(val('E'))),str(val('E')))
+            key=(section,str(val('C')),field,int(index))
             if key not in expected or expected[key]['sheet']!=sheet_name: raise ValueError(f'{where}: unknown content key {key}')
             if key in seen: raise ValueError(f'{where}: duplicate content key {key}')
             seen.add(key); spec=expected[key]
