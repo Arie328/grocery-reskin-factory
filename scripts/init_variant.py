@@ -10,7 +10,7 @@ def initialize(out,variant_id):
     out=Path(out).resolve()
     if out.exists(): raise ValueError('Choose a new output folder; existing folders are preserved')
     source=Path(__file__).resolve().parents[1]/'assets'
-    required=['项目确认单.md','PRD模板.md','验收与防复发清单.md','素材授权与来源记录.md','应用身份与服务绑定清单.md','美术与成品质量验收.md','数值与主题模板.xlsx','baseline.snapshot.json',
+    required=['项目确认单.md','PRD模板.md','验收与防复发清单.md','素材授权与来源记录.md','应用身份与服务绑定清单.md','美术与成品质量验收.md','手动修改导航.md','数值与主题模板.xlsx','baseline.snapshot.json',
               'theme-pack.template.json','variant-manifest.template.json','素材替换清单.csv','批次开发清单.csv']
     for name in required:
         if not (source/name).is_file(): raise ValueError(f'Missing asset: {name}')

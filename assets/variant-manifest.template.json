@@ -125,5 +125,10 @@
     "functionalPerformanceEvidence": null,
     "agentReviewStatus": "not-run",
     "userAcceptance": "not-recorded"
+  },
+  "maintenance": {
+    "manualGuide": "手动修改导航.md",
+    "resolvedEntriesStatus": "not-located",
+    "lastVerifiedRevision": null
   }
 }
