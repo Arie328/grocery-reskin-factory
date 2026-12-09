@@ -130,5 +130,11 @@
     "manualGuide": "手动修改导航.md",
     "resolvedEntriesStatus": "not-located",
     "lastVerifiedRevision": null
+  },
+  "environment": {
+    "record": "新电脑环境验收.md",
+    "inventoryReport": null,
+    "sourceVersionEvidence": null,
+    "readinessStatus": "not-run"
   }
 }

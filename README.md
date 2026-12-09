@@ -11,6 +11,23 @@
 - [PRD 模板](assets/PRD模板.md)
 - [下载数值与主题表](https://github.com/Arie328/grocery-reskin-factory/raw/refs/heads/main/assets/数值与主题模板.xlsx)
 - [54 项验收与防复发清单](assets/验收与防复发清单.md)
+- [全新电脑安装顺序与环境清单](references/新电脑环境与安装.md)
+
+## 全新电脑先装什么
+
+按Windows原生团队环境整理：先准备Git + Git LFS、Python、Codex或团队Agent、Unity Hub及**所选源码精确版本**的Editor和Android Build Support/SDK/NDK/OpenJDK，再恢复完整源码/LFS依赖。当前2026-12-09核对母版是**Unity 6000.3.26f1**，后端Node主版本为**22**，以后以选定commit文件为准。
+
+Excel/WPS用于手动改数值；代码编辑器按团队习惯选。后端任务才装Node22/npm、Firebase CLI和模拟器Java，生图/美术工具按任务与实际可用能力配置；不要求先装全部插件、Android Studio、WSL或额外.NET SDK。签名与后台账号权限由团队安全提供，不复制旧电脑登录缓存或将密钥放进skill。
+
+详细下载来源、安装顺序、源码/LFS和本地SDK归档恢复、首次开工程/打包及账号交接见[新电脑环境与安装](references/新电脑环境与安装.md)。可直接让Agent开始：
+
+```text
+使用 $grocery-reskin-factory。这是一台全新Windows电脑。
+请按新电脑环境指南先检查并列缺项，指导安装、恢复源码依赖，
+再验证Editor、完整对局和Android开发包；生产部署和发布另行处理。
+```
+
+Python可用后可用 `scripts/check_environment.py --project "实际工程路径" --unity-editor "实际Unity.exe路径"` 进行只读预检；它不安装/登录/联网或启动游戏，只输出已检查项和未验证范围，不是“一键环境安装器”。
 
 ## 安装到 Codex
 
@@ -79,6 +96,7 @@ Codex环境支持且用途/模式允许时使用结构化问答；没有选择�
 | `assets/应用身份与服务绑定清单.md` | 核对本款广告/包名/登录绑定、团队共享服务及隔离证据 |
 | `assets/美术与成品质量验收.md` | 记录风格样板、分维度评审、实际截图/可玩录像及功能性能验收 |
 | `assets/手动修改导航.md` | Agent定位本款真实素材/特效/表格入口，填写手动步骤、分工、生效与恢复方式 |
+| `assets/新电脑环境验收.md` | 分层记录环境版本/依赖、Editor、完整局、Android/真机及权限交接 |
 | `references/` | 源码复用、数值流程、主题及问题防复发规范 |
 | `scripts/` | 生成策划目录、采样数值、重建工作簿及导出本地候选 |
 
