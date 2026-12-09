@@ -8,7 +8,8 @@
     "platformClass": "mobile",
     "specificHost": "Android / Google Play",
     "productDecisions": "fixed-by-user-in-this-conversation",
-    "record": "项目确认单.md"
+    "record": "项目确认单.md",
+    "usageScope": "internal-team-source-reuse"
   },
   "core": {
     "sourceAccessRequired": true,
@@ -53,7 +54,13 @@
     "adsPlacementRef": null,
     "iapProductRef": null,
     "remoteConfigSpace": null,
-    "signingSecretRef": null
+    "signingSecretRef": null,
+    "record": "应用身份与服务绑定清单.md",
+    "adsAppIdRef": null,
+    "adsEnvironment": null,
+    "sharedServicesRecord": null,
+    "effectivePackageEvidence": null,
+    "verificationStatus": "not-run"
   },
   "budget": {
     "startupSeconds": null,
@@ -102,5 +109,19 @@
     "defaultAdditionalSpend": 0,
     "sourceCatalog": "PPT-16-seven-entries",
     "status": "not-run"
+  },
+  "quality": {
+    "record": "美术与成品质量验收.md",
+    "stage": "planning",
+    "styleReference": null,
+    "sampleEvidence": null,
+    "runtimeCaptureIndex": null,
+    "visualDimensionScores": null,
+    "defaultVisualMinimumPerDimension": 4,
+    "scoreScale": 5,
+    "teamStandardOverrideRecord": null,
+    "functionalPerformanceEvidence": null,
+    "agentReviewStatus": "not-run",
+    "userAcceptance": "not-recorded"
   }
 }
