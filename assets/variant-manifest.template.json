@@ -94,5 +94,13 @@
     "evidenceIndex": null,
     "baselineIssues": null,
     "status": "not-run"
+  },
+  "materials": {
+    "record": "素材授权与来源记录.md",
+    "authorizationStatus": "resolve-from-actual-user-instructions",
+    "defaultPolicy": "free-commercial-no-extra-permission-or-payment",
+    "defaultAdditionalSpend": 0,
+    "sourceCatalog": "PPT-16-seven-entries",
+    "status": "not-run"
   }
 }

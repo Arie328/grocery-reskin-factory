@@ -70,7 +70,9 @@
   },
   "releasePolicy": {
     "allowMissingSlots": false,
-    "allowOldThemeFallback": false
+    "allowOldThemeFallback": false,
+    "requireVerifiedFreeCommercialUse": true,
+    "allowExtraPermissionOrPaidAssetsByDefault": false
   },
   "note": "示例不代表全量；locales由选定母版解析填写。按实际引用补齐等级/状态/入口，能力映射记录攻击分支、阵营、锚点与逻辑时序。仅规划格式，非已实现加载器。",
   "localePolicy": {
@@ -83,5 +85,6 @@
     "semanticReviewRecord": null,
     "fontCoverageRecord": null
   },
-  "abilityPresentationBindings": []
+  "abilityPresentationBindings": [],
+  "provenanceRecord": "素材授权与来源记录.md"
 }

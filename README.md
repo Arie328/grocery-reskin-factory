@@ -54,8 +54,37 @@ git clone https://github.com/Arie328/grocery-reskin-factory.git "$HOME/.codex/sk
 | `assets/theme-pack.template.json`、`素材替换清单.csv` | 主题、语言和资源映射；按实际等级、状态、入口补全 |
 | `assets/variant-manifest.template.json`、`批次开发清单.csv` | 记录源码、主题、数值、应用身份和批次进度 |
 | `assets/验收与防复发清单.md` | 每款记录 14 类 54 项检查，初始全部未测 |
+| `assets/素材授权与来源记录.md` | 记录自主查找/生成许可、7个来源入口、单项免费商用证据与接入结果 |
 | `references/` | 源码复用、数值流程、主题及问题防复发规范 |
 | `scripts/` | 生成策划目录、采样数值、重建工作簿及导出本地候选 |
+
+## 缺少素材时，由AI自主补齐
+
+使用者可以明确追加：
+
+```text
+允许AI在指定素材库中自行查找、获取素材，并用免费可商用的生成工具补齐。
+只采用明确免费商用、无需额外申请授权或付费的资源，不增加支出。
+需要付费、额外授权或许可不明确的，只列限制和免费替代，不擅自接入交付。
+```
+
+授权后Agent在范围内持续执行，不逐张重复确认；未允许时先沿用明确标记的临时资源。既有授权从实际会话读取，模板初始未记录不要求重问。先做一组可见的新主题样板，导入原游戏验证风格、等级/动作、特效范围/时序，再扩展全量。
+
+用户PPT第16页提供的优先入口已收录：
+
+| 入口 | 用途 |
+|---|---|
+| [ParticleFX Studio](https://particlefx.studio/) | 特效制作/特效资源 |
+| [VberAI 生图工具](https://studio.vberai.com/auth/login?redirect=/editor) | 图片生成 |
+| [猫啃网](https://www.maoken.com/) | 字体 |
+| [ColorOSSE](https://colorosse.com/zh-hans) | UI素材 |
+| [LemooUI](https://www.lemooui.com/) | UI分享 |
+| [Pixabay](https://pixabay.com/zh/) | 音效/音乐/图片 |
+| [icon-icons](https://icon-icons.com/zh/) | 图标 |
+
+这些是候选库或工具，不代表整站资源都免费商用。逐素材核对原作者/官方许可，生成结果同样核对工具/模型条款及免费能力。个人免费、商用需申请、付费或许可不明的内容不能自动采用；署名等免费许可条件须落实。下载免费不等于商用免费，游戏内使用也不等于允许公开分发原始素材。
+
+每款初始化会附带《素材授权与来源记录.md》，记录实际许可、7个入口、资源来源与许可证据、生成记录、加工/导入路径及运行结果。详见[素材查找与生成规范](references/素材查找与生成.md)。
 
 ## 本地工具
 
