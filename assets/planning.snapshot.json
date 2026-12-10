@@ -1,0 +1,4134 @@
+{
+  "schema": 1,
+  "baselineSha256": "5046db50ed2cd37114cc9fc5650ecf1637394a17bcb11dd6ba4f7ee7d48b24c4",
+  "authority": "bundled-not-live",
+  "sourceFiles": [
+    {
+      "path": "Assets/Grocery/Domain/Catalog.cs",
+      "sha256": "2a8b8394b779b7aa39017ee5933bb829fbff6f7506f71c2f74a7b91c33497f79"
+    },
+    {
+      "path": "Assets/Grocery/Domain/AttackTiming.cs",
+      "sha256": "6c08ef2b0a6f56c2b125363a794d12358bc4856a7826b8b9cf717c6754db21ac"
+    },
+    {
+      "path": "Assets/Grocery/Domain/QualityRules.cs",
+      "sha256": "4867eefe2cb54ae60b2c90a8d67d78878ff92d32bb9490f993d1e9942dd12d7f"
+    },
+    {
+      "path": "Assets/Grocery/Domain/EquipmentRules.cs",
+      "sha256": "0e0bc71baec7632e2f844a4d15a16111e518e2083a5f8c292d2d55aabccb9d8b"
+    },
+    {
+      "path": "Assets/Grocery/Domain/Session.cs",
+      "sha256": "4fa19bbcd9c7f60cd909659c29dba6bcd067ed12b03e01f59e68ef568f6becbe"
+    },
+    {
+      "path": "Assets/Grocery/Domain/Session.MonsterContent.cs",
+      "sha256": "a525a44301c225c750a885ad7281be67627ebd6bb317b5856bc31a0fa3ce2d54"
+    }
+  ],
+  "pm": {
+    "path": "20261106_怪物角色信息_v1.0.6.xlsx",
+    "sha256": "c5f6c6c5519140b0bccd874b8c42876112bb53254f66e28b551e9a91d60402c6",
+    "authority": "design-notes-not-numeric-authority"
+  },
+  "sections": [
+    {
+      "name": "武器设计",
+      "title": "武器数值与机制",
+      "headers": [
+        "编号",
+        "母版名称",
+        "新名称",
+        "攻击方式",
+        "1级伤害",
+        "1级攻速\n次/秒",
+        "金币",
+        "射程\n格",
+        "机制说明",
+        "升级规则",
+        "特效参考与修改需求"
+      ],
+      "widths": [
+        8,
+        23,
+        22,
+        27,
+        13,
+        14,
+        10,
+        11,
+        62,
+        40,
+        48
+      ],
+      "note": "直接改数值；新名称未定留空。攻速为Catalog基础频率，连发/持续伤害见机制，升级方式继承。",
+      "rows": [
+        {
+          "key": "0",
+          "values": [
+            1,
+            "打价枪",
+            null,
+            "单体攻击",
+            3.0,
+            0.78,
+            2,
+            2,
+            "横/纵距离各≤2格，锁定单体。；物理弹丸；对失温症患者正常伤害，无灭火值。；每级伤害+2，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "步枪爆发"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "0",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "0",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "0",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "0",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "1",
+          "values": [
+            2,
+            "小喇叭",
+            null,
+            "群体攻击",
+            1.5,
+            0.39,
+            2,
+            2,
+            "横/纵距离各≤2格内有目标才触发；声波覆盖己方防守区。距武器2格外每远1格伤害减15%，最低30%。；声波；对失温症患者正常伤害，声波颜色不改变属性。；每级伤害+1，配置频率每级+0.1",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "声波扩散"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "1",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "1",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "1",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "1",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "2",
+          "values": [
+            3,
+            "电风扇",
+            null,
+            "大范围群体控制（减速）",
+            1.0,
+            0.39,
+            2,
+            1.5,
+            "横/纵距离各≤1.5格，攻击朝向主目标的前半区。；风系；不是冰系，仍受失温症患者暴风雪攻速压制。风力减速属于非冰控制。；每级伤害+1，配置频率每级+0.1",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "定向风效"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "2",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "2",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "2",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "2",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "3",
+          "values": [
+            4,
+            "扫把",
+            null,
+            "近距离群体",
+            3.0,
+            0.78,
+            2,
+            1.5,
+            "横/纵距离各≤1.5格，朝主目标方向挥出90°扇形。；物理挥扫；对失温症患者正常伤害。；每级伤害+2，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "扫把挥扫与弧形扫击"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "3",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "3",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "3",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "3",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "4",
+          "values": [
+            5,
+            "小电机",
+            null,
+            "合成组件",
+            0,
+            0.0,
+            2,
+            0,
+            "合成组件",
+            "局外升级沿用母版",
+            null
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "4",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "5",
+          "values": [
+            6,
+            "大电池",
+            null,
+            "合成组件",
+            0,
+            0.0,
+            2,
+            0,
+            "合成组件",
+            "局外升级沿用母版",
+            null
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "5",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "6",
+          "values": [
+            7,
+            "冰袋",
+            null,
+            "合成组件",
+            0,
+            0.0,
+            2,
+            0,
+            "合成组件",
+            "局外升级沿用母版",
+            null
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "6",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "7",
+          "values": [
+            8,
+            "连发打价机",
+            null,
+            "单体短连射",
+            2.5,
+            1.755,
+            null,
+            2.5,
+            "横/纵距离各≤2.5格，三连发锁定同一目标；目标死亡后剩余弹作废，不转移。；物理连发；正常伤害失温症患者，无灭火值。；每轮3发，攻速按发数计；配置发间隔0.12秒，随战斗节奏换算；每级伤害+1.75，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "细剑连击"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "7",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "7",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "7",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "8",
+          "values": [
+            9,
+            "循环广播站",
+            null,
+            "大范围群体攻击",
+            3.0,
+            0.78,
+            null,
+            2,
+            "横/纵距离各≤2格内全部怪物，保持局部范围。；声波；正常伤害失温症患者，无灭火值；广播站本身不抗寒。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "局部声波，跟随武器源点"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "8",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "8",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "8",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "9",
+          "values": [
+            10,
+            "旋转扫地机",
+            null,
+            "近距离范围攻击",
+            3.0,
+            0.65,
+            null,
+            1.5,
+            "横/纵距离各≤1.5格内全部怪物，近身方形范围。；物理旋转扫击；正常伤害失温症患者，无灭火值。；每轮2次接触，各为面板伤害60%；攻速按轮计；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "双头扫把连续挥扫；红卡技能使用shadow-flurry-sheet剑气花瓣，不显示待机圆圈。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "9",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "9",
+              "field": "attacksPerSecond",
+              "scale": 0.65
+            },
+            "I": {
+              "section": "weapons",
+              "id": "9",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "10",
+          "values": [
+            11,
+            "冷风机",
+            null,
+            "整条直线减速",
+            2.0,
+            0.39,
+            null,
+            8,
+            "索敌覆盖己方场地；朝主目标吹贯穿己方场地的直线冷风，宽1格。；冰系；对失温症患者伤害0，冰减速／红卡冰冻／冰系易伤均无效。自身免疫该Boss暴风雪攻速削减；原有过热及其他Boss影响保留。已接入。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "直线冷风；红卡冻结附着frozen-sheet冰晶序列，随怪物移动，解冻、死亡或退场时清理。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "10",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "10",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "10",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "11",
+          "values": [
+            12,
+            "硬币投射器",
+            null,
+            "直线穿透",
+            3.5,
+            0.624,
+            2,
+            2.5,
+            "横/纵距离各≤2.5格索敌；硬币沿固定直线飞行，穿透路径内怪物，飞行范围受索敌区及己方场地边界限制。；物理穿透；蓝光、金光不改变伤害属性，无灭火值。；每级伤害+2，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "旋转硬币，接触时扣血"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "11",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "11",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "11",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "11",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "12",
+          "values": [
+            13,
+            "硬币破甲器",
+            null,
+            "破甲穿透",
+            4,
+            0.585,
+            null,
+            2.5,
+            "横/纵距离各≤2.5格索敌；蓝色破甲束直线穿透，范围受索敌区及己方场地边界限制。；破甲能量／硬币冲击，非冰系；正常伤害失温症患者，无灭火值。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "黄铜金大转轮、上方硬币进料、细长双导轨、矩形滑橇底座。1～5级保留金色主体，通过银／铁／金／钻包边与机械部件区分。转轮送币、导轨机身后坐并复位；蓝色穿透束仍使用railgun-blue-sheet，从实际枪口发出。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "12",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "12",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "12",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "13",
+          "values": [
+            14,
+            "清洁喷壶",
+            null,
+            "持续范围控制",
+            0.8,
+            0.429,
+            2,
+            2,
+            "横/纵距离各≤2格索敌；在落点形成半径0.65格的泡沫区。；化学泡沫；按现有泡沫伤害与减速，不自动视为水伤或消防泡沫。；每级伤害+0.6，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "泡沫落地与持续地面效果"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "13",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "13",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "13",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "13",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "14",
+          "values": [
+            15,
+            "高压泡沫机",
+            null,
+            "持续范围控制",
+            1.2,
+            0.507,
+            null,
+            2.5,
+            "横/纵距离各≤2.5格索敌；在落点形成半径0.95格的泡沫区。；化学泡沫；沿用现有免疫对象，不默认积累灭火值。；每级伤害+0.6，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "高压喷射与持续泡沫区"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "14",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "14",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "14",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "15",
+          "values": [
+            16,
+            "硬币卷",
+            null,
+            "合成组件",
+            0,
+            0.0,
+            2,
+            0,
+            "合成组件",
+            "局外升级沿用母版",
+            null
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "15",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "15",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "15",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "15",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "16",
+          "values": [
+            17,
+            "增压泵",
+            null,
+            "合成组件",
+            0,
+            0.0,
+            2,
+            0,
+            "合成组件",
+            "局外升级沿用母版",
+            null
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "16",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "16",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "16",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "16",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "17",
+          "values": [
+            18,
+            "激光结算器",
+            null,
+            "进阶合成武器",
+            20,
+            2.0,
+            0,
+            3.5,
+            "Lv1基础伤害20，每级＋1.4，Lv5为25.6；实战2次／秒。方形索敌3.5格，激光直线穿透，同束同怪一次命中，护甲3倍。；激光能量；不是冰伤，正常攻击失温症患者；不默认灭火。；每级伤害+1.4，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "30 FPS／1.6秒\n光束与命中"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "17",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "17",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "17",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "17",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "18",
+          "values": [
+            19,
+            "强力制冷器",
+            null,
+            "进阶合成武器",
+            40,
+            0.65,
+            0,
+            2.5,
+            "Lv1基础伤害30，每级＋1，Lv5为34；实战0.65次／秒。周围2.5格范围冰伤，减速40%、易伤20%，持续1.5秒；冰伤／冰控免疫目标按原规则。；寒气段为冰伤，失温症患者免疫其伤害、减速和冰系易伤；本武器抗暴风雪攻速压制。若后续追加独立广播段，单独按声波结算。已接入。；每级伤害+1，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "30 FPS／1.6秒\n冷束与命中"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "18",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "18",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "18",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "18",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "19",
+          "values": [
+            20,
+            "番茄投掷器",
+            null,
+            "抛射爆汁",
+            3,
+            0.5,
+            2,
+            2.5,
+            "方形索敌2.5格；番茄抛物线飞行，落点半径0.45格内爆汁伤害。；番茄冲击与爆汁；不是火伤，不因红色爆汁套用火属性。；每级伤害+2，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "60 FPS，72帧，1.2秒\n旋转番茄24帧，爆汁42帧"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "19",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "19",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "19",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "19",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "20",
+          "values": [
+            21,
+            "连锁扫码枪",
+            null,
+            "相邻电弧连锁",
+            3,
+            1.0,
+            null,
+            2.5,
+            "方形索敌2.5格；电弧依次命中最多3个不同敌人，每次跳向上个目标1格内最近的新目标，每跳间隔0.1秒。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "紫蓝机壳、方形扫描窗、手柄与双脚支架。1～5级保留紫蓝主体，品质包边和追加部件区分等级。60 FPS、72帧、1.2秒：蓄电、扫描线亮起、机头后坐、复位；电弧36帧、命中30帧。图鉴、商店、棋盘与攻击帧均已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "20",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "20",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "20",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "21",
+          "values": [
+            22,
+            "高压番茄炮",
+            null,
+            "抛射爆汁",
+            10,
+            0.2,
+            null,
+            3,
+            "方形索敌3格；番茄抛物线飞行，落地点半径2格内爆汁伤害。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "番茄红圆压力罐、压力表、粗短炮口、三脚架。1～5级保留红色主体，品质包边和追加部件区分等级。60 FPS、72帧、1.2秒：蓄压、炮身后坐、番茄回填；保留原抛物线与落地爆汁，从实际枪口发射。图鉴、商店、棋盘与攻击帧均已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "21",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "21",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "21",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "22",
+          "values": [
+            23,
+            "招财猫",
+            null,
+            "招财辅助",
+            0,
+            0.0,
+            2,
+            0,
+            "单卡槽：金／红／绿任意一种最多装一张，两项概率各＋10个百分点。换卡前先卸下原卡，不同颜色不能叠装。",
+            "沿用母版辅助规则",
+            null
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "22",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "22",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "22",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "22",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "23",
+          "values": [
+            24,
+            "至尊转盘",
+            null,
+            "转盘辅助",
+            0,
+            0.0,
+            5,
+            0,
+            "转盘辅助",
+            "沿用母版辅助规则",
+            null
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "23",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "24",
+          "values": [
+            25,
+            "VIP黑卡",
+            null,
+            "转盘辅助",
+            0,
+            0.0,
+            5,
+            0,
+            "转盘辅助",
+            "沿用母版辅助规则",
+            null
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "24",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "25",
+          "values": [
+            26,
+            "幸运大转盘",
+            null,
+            "转盘辅助",
+            0,
+            0.0,
+            0,
+            0,
+            "击杀boss有15%概率掉落“至尊转盘”与10%概率掉落（vip黑卡）。当二者都解锁后，开放至商店，每局游戏最多掉落一个特殊道具，获得后即解锁，进入商店只能刷新一个，合成也限制为1个。摆放方式为左右两格摆放，当凑齐后合成为占地2格的幸运大转盘。",
+            "沿用母版辅助规则",
+            "闪电／剑刃／冷却，盘面仅3区；独立转盘旋转，不使用店铺主体。"
+          ],
+          "bindings": {
+            "H": {
+              "section": "weapons",
+              "id": "25",
+              "field": "price",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "26",
+          "values": [
+            27,
+            "涡轮泡沫清洁机",
+            null,
+            "进阶合成武器",
+            18,
+            0.8,
+            0,
+            2.5,
+            "Lv1基础伤害15，每级＋0.84，Lv5为18.36；实战0.8轮／秒。索敌2.5格，每次形成相邻两格泡沫，持续2秒、每0.5秒一跳；减速35%，对已减速目标额外25%伤害。；机械扫刷＋化学泡沫，非冰系；不自动获得抗寒或灭火。；每级伤害+0.84，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "独立透明本体与刷头；连续旋转，复用高质量泡沫素材。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "26",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "26",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "26",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "26",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "27",
+          "values": [
+            28,
+            "垃圾桶",
+            null,
+            "控制武器",
+            0,
+            0.0333333333,
+            2,
+            1,
+            "周围1格内优先吞噬离终点最近的普通怪。吞入口接触才判定击败，掉落与经验只结算一次。Boss只咬击当前血条，车体未破时仅扣车体，不溢出本体。；吞噬／咬击按现有规则；本次不改Boss百分比伤害与冷却。；普通怪秒杀，Boss按血条比例及等级追加伤害；Lv2起频率另乘30/28，实际触发由源码核对；每级伤害+5，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "张盖预备0.22秒，吞入口接触0.36秒，合盖0.70秒。消化循环0.8秒；收腿0.5秒。Boss用咬击火花，不倒挂Boss。原创透明序列帧，银级外壳独立制作。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "27",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "27",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "27",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "27",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "28",
+          "values": [
+            29,
+            "保鲜膜枪",
+            null,
+            "控制武器",
+            0,
+            0.3,
+            2,
+            2,
+            "方形索敌2格，膜弹接触后定身1.5秒；无菌Boss免疫。；物理缠绕；不是冰冻，按原定身规则生效；不因目标冰属性而自动失效。；每级伤害+0，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "保鲜膜卷送膜、喷口回弹；膜弹飞行，接触后出现缠绕条纹，不能发射即定身。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "28",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "28",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "28",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "28",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "29",
+          "values": [
+            30,
+            "推货锤",
+            null,
+            "控制武器",
+            3,
+            0.5,
+            0,
+            1.1,
+            "与该道具紧邻的双方的格子；物理重击；正常伤害与击退按目标自身规则，无灭火值。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "当前已接入：预备抬锤、沿目标方向挥击、0.32秒接触、回收复位；五档材质。锤头触碰时才击退，底座和手柄不能整件平移。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "29",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "29",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "29",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "29",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "30",
+          "values": [
+            31,
+            "全自动打包机",
+            null,
+            "控制武器",
+            1,
+            0.3,
+            0,
+            2,
+            "方形索敌2格；每轮依次对两个不同目标发射膜弹，实际接触后各定身1.5秒。；物理缠绕；冰Boss仍可受原定身影响，无菌Boss按原控制免疫规则。；每级伤害+2，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "当前已接入：滚轮持续送膜、夹臂封口、弹体发射与回位；双目标依次发射，膜弹接触才结算伤害与定身。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "30",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "30",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "30",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "30",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "31",
+          "values": [
+            32,
+            "液压粉碎堡垒",
+            null,
+            "进阶合成武器",
+            30,
+            0.78,
+            0,
+            1.5,
+            "Lv1基础伤害30，每级＋3.2，Lv5为42.8；实战0.78次／秒。方形1.5格扫击；每4秒独立蓄力，0.8秒后重砸2.8倍伤害；地裂前后各2.5格、半宽0.65格，护甲1.6倍。；物理扫击／重砸；冰属性不免疫物理，无灭火值。；每级伤害+3.2，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "重型底座、旋转扫击机构与液压锤头。液压杆压缩、锤头短暂停顿蓄力，落地震动并向两侧飞散碎屑；命中瞬间结算重击，底座贴地。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "31",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "31",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "31",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "31",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "32",
+          "values": [
+            33,
+            "电磁分拣台",
+            null,
+            "进阶合成武器",
+            60,
+            0.39,
+            0,
+            2.5,
+            "Lv1基础伤害60，每级＋8.4，Lv5为93.6；实战0.39次／秒。方形索敌2.5格，每轮最多6目标；扫描0.45秒，沿道路拉动0.75秒、最多1.1格，起手1.4秒后放电。Boss仅减速15%，无菌Boss免控。；电系放电＋物理聚拢；冰Boss不免电伤；聚拢仍按Boss减速及原免疫规则。；每级伤害+8.4，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "扫描头展开→目标脚下出现扫描圈→沿现有路线聚拢→放电。电弧逐目标接触；拖动不跨墙、不跨路，不把Boss吸入地格。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "32",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "32",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "32",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "32",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "33",
+          "values": [
+            34,
+            "爆汁番茄要塞",
+            null,
+            "五级融合",
+            12,
+            3.0,
+            null,
+            3.5,
+            "Lv1基础伤害12，每级＋4，Lv5为28；实战3次／秒。单发爆汁，索敌3.5格、溅射半径0.5格；每8秒追加7.5倍伤害巨型番茄，落地半径1.5格；过热期间不发射。；番茄冲击／爆汁，非火伤，已按属性标签结算。；每级伤害+4，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "已接入独立本体、等级包边、攻击动作、喷口跟踪与命中特效；接触事件由战斗时钟驱动。重型双联炮台，供弹机构持续运转。巨型番茄装填时炮体展开、底座下沉，发射明显后坐。弹体接触／落地时同步伤害与爆汁特效。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "33",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "33",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "33",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "34",
+          "values": [
+            35,
+            "超导弹币台",
+            null,
+            "五级融合",
+            40,
+            0.8,
+            null,
+            3.5,
+            "Lv1基础伤害40，每级＋8，Lv5为72；实战0.8次／秒。首段实体硬币伤害为基础值，最多转向2次，后续每段为首段2/3；跳转索敌1.75格；首段护甲3倍，转向段1.5倍，同币同怪不重复判伤。；硬币冲击与电磁转向按实际伤害段归类，非冰系。暂不增加“潮湿导电”连锁，避免本轮额外放大伤害。；每级伤害+8，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "已接入独立本体、等级包边、攻击动作、喷口跟踪与命中特效；接触事件由战斗时钟驱动。双侧电磁导轨夹住一枚大硬币，充能后弹射；硬币碰撞时溅出金色碎光，转向有清晰轨迹"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "34",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "34",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "34",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "35",
+          "values": [
+            36,
+            "真空爆浆封装机",
+            null,
+            "五级融合",
+            16,
+            0.3333333333,
+            null,
+            3,
+            "Lv1基础伤害16，每级＋4，Lv5为32；实战0.333333轮／秒。每轮最多封装2个不同目标，接触造成一次基础伤害；2秒后半径1.25格爆开，造成2倍基础伤害，另记录其他武器直接伤害25%，追加上限4倍基础伤害。；番茄爆汁／封装为冲击与缠绕，不自动归火或水；不自动灭火。；每级伤害+4，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "已接入独立本体、等级包边、攻击动作、喷口跟踪与命中特效；接触事件由战斗时钟驱动。机械夹臂拉出保鲜膜，把番茄压进包装袋；袋子逐渐鼓起、变红，最后爆汁"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "35",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "35",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "35",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "36",
+          "values": [
+            37,
+            "压缩回收站",
+            null,
+            "组件合成",
+            8,
+            0.5,
+            null,
+            1.25,
+            "方形范围1.25格；周期压缩伤害，每12秒吞噬最多1只普通怪；Boss正常受伤，不直接吞噬。；每级伤害+3，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "压缩机构、回收口动作、吞噬与压缩命中特效已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "36",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "36",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "36",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "37",
+          "values": [
+            38,
+            "循环处理中心",
+            null,
+            "五级融合",
+            24,
+            0.8,
+            null,
+            1.5,
+            "Lv1基础伤害22，每级＋8，Lv5为54；实战0.8轮／秒。周围碾压并留下持续区域，减速30%；每10秒对最多2只普通怪执行回收，Boss不被直接吞杀。；每级伤害+8，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "独立回收厂本体、压缩机构、吞噬与垃圾区特效已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "37",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "37",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "37",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "38",
+          "values": [
+            39,
+            "灭火器",
+            null,
+            "基础攻击",
+            0.6,
+            0.5,
+            2,
+            1.75,
+            "射程1.75格、90°扇形；每2秒启动一次喷射，喷1秒，每0.25秒一跳、共4跳。D列为每跳伤害；仅伤害干粉实际覆盖的同半场怪物，不留地面区域。；消防干粉；每次有效喷射跳伤灭火值＋25，通常连续4跳可熄火。与伤害等级无关，按Boss100火条／4秒熄火／1秒复燃／2秒燃烧保护规则。不是冰系，不免暴风雪减攻速。已接入。；每级伤害+0.25，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "红色罐体、软管、开阀、喷头后坐与白色干粉扇流。1～5品质本体与动作、喷口跟踪、喷射及命中素材均已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "38",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "38",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "38",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "38",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "39",
+          "values": [
+            40,
+            "喷水枪",
+            null,
+            "基础攻击",
+            3,
+            0.6,
+            2,
+            2.5,
+            "方形索敌2.5格；水团飞速6格/秒，接触首个目标后爆开，溅射半径0.45格。同一发对每个目标只结算一次。；水系；水团实体接触自焚者灭火值＋20，同一枚水团直击与溅射只计一次。水不等于冰，对失温症患者正常伤害；仍受暴风雪压制。已接入。；每级伤害+2，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "蓝白水罐、枪口后坐、实体水团与命中水花。1～5品质本体与动作、弹体飞行与溅射均已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "39",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "39",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "39",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "39",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "40",
+          "values": [
+            41,
+            "高压灭火装置",
+            null,
+            "组件合成",
+            1.2,
+            0.5,
+            null,
+            2.5,
+            "射程2.5格、100°扇形；每2秒喷射1.2秒，每0.2秒一跳，共6跳；D列为每跳伤害。首个压力波接触后，普通怪沿原路线后退0.35格、Boss后退0.1格，同目标间隔至少4秒。；消防干粉；有效跳伤灭火值＋40，通常第3跳熄火。旧“压制1.5秒、同目标4秒触发”由统一灭火状态机替代；保留原压力波击退间隔4秒。已接入。；每级伤害+0.6，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "双罐、压力表、宽喷口、蓄压、后坐、干粉与压力冲击。1～5级本体、动作与喷流实际接触已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "40",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "40",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "40",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "41",
+          "values": [
+            42,
+            "高压水炮",
+            null,
+            "组件合成",
+            2,
+            0.5,
+            null,
+            3.5,
+            "方形索敌3.5格；喷射锁定方向，水柱宽0.65格、最长4格，受己方边界裁切。每2秒一轮，持续0.8秒，每0.2秒一跳共4跳；D列为每跳伤害。同目标每跳只伤一次。；水系；水柱前沿到达实体后，每次有效跳伤灭火值＋30，通常4跳可熄火。同跳同目标只计一次；不按连续帧增加。对冰Boss正常伤害，不享受冰系抗寒。已接入。；每级伤害+1，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "粗管水炮、压力表、炮身后坐、水柱前沿与命中水花。1～5级本体、动作及4跳接触结算已接入。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "41",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "41",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "41",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "42",
+          "values": [
+            43,
+            "水龙卷泵站",
+            null,
+            "五级融合",
+            36,
+            0.2222222222,
+            null,
+            3,
+            "Lv1基础伤害34，每级＋4，Lv5为50；实战0.222222轮／秒。每4.5秒启动，持续2.4秒，每0.3秒一次、共8跳；半径1.1格，沿道路移动最多3格，普通怪减速40%、Boss15%，每跳灭火值15。；水系；龙卷实际覆盖Boss时每跳灭火值＋15。不是冰系，正常伤害冰Boss但仍受暴风雪攻速压制；施放后已生成龙卷不因发射器减攻速加速／减速。已接入。；每级伤害+4，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "已接入独立本体、等级包边、攻击动作、喷口跟踪与命中特效；接触事件由战斗时钟驱动。大水罐＋可见旋转叶轮；先卷起水柱再向道路推出，持续旋转、结束后水花回落。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "42",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "42",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "42",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "43",
+          "values": [
+            44,
+            "消防压制堡垒",
+            null,
+            "五级融合",
+            12,
+            0.5,
+            null,
+            2.8,
+            "Lv1基础伤害12，每级＋2.5，Lv5为22；实战0.5轮／秒。三方向干粉扇区，每轮6次跳伤；每跳灭火值40，同怪同跳喷口交叠不重复累计；非冰系。；消防干粉；每跳灭火值＋40。多个喷口交叠同Boss只累计一次；熄火不叠加时长。旧直接压制描述由统一灭火状态机替代，已接入。；每级伤害+2.5，配置频率每级+0",
+            "同名同级2合1升级，最高Lv5",
+            "已接入独立本体、等级包边、攻击动作、喷口跟踪与命中特效；接触事件由战斗时钟驱动。红白消防底座、双压力罐，喇叭外形转为3个可转喷口。逐喷口开阀、软管震动、低透明度干粉；喷流自本体发出，停喷残雾淡出，不遮挡怪物和血条。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "43",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "43",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "43",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "44",
+          "values": [
+            45,
+            "辣椒喷罐",
+            null,
+            "灼辣范围伤害",
+            0.8,
+            0.5,
+            2,
+            1.75,
+            "锁定射程1.75格，落点爆炸半径0.55格，最多3个目标。；灼辣持续3秒，每0.5秒一跳，共6跳。全部同侧辣椒来源合计最多3层，各层独立到期。满层时等弱不刷新，较强仅替换最弱一层。 不减速、不击退。；每级伤害+0.4，配置频率每级+0",
+            "同名同品质累积材料，最高5品质；见升级规则",
+            "包内火球飞行、落点爆炸与灼辣反馈已接入；Lv1–Lv5图标、待机、攻击、过热及恢复使用对应等级材质。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "44",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "44",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "weapons",
+              "id": "44",
+              "field": "price",
+              "scale": 1
+            },
+            "I": {
+              "section": "weapons",
+              "id": "44",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "45",
+          "values": [
+            46,
+            "辣椒喷射器",
+            null,
+            "灼辣范围伤害",
+            1.2,
+            0.6,
+            null,
+            2.25,
+            "己方全场火龙卷，持续3秒，每秒造成一次当前武器单轮直接伤害，共3次。；覆盖己方防守区，保留护甲、护盾和无敌判定。释放期间暂停本武器普通喷焰，已有灼辣自然结算。；每级伤害+0.5，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "fire-vortex-top-down-sheet：90帧，30FPS，3秒单次播放。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "45",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "45",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "45",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "46",
+          "values": [
+            47,
+            "冰晶水枪",
+            null,
+            "冰系单体减速",
+            3,
+            0.4,
+            null,
+            2.5,
+            "方形索敌2.5格；发射单体冰弹，弹速6格/秒，实际接触首个敌人后造成伤害，不穿透、不溅射。弹道受己方场地与射程裁切。；冰系伤害及减速；冰系免疫与减速免疫沿用现有判定。不冻结、不叠寒意、不增加水系灭火值。前摇时被移除、过热或禁用则取消，已飞出的冰弹继续结算。；每级伤害+1，配置频率每级+0",
+            "击杀/助攻累计经验；同名合并经验，最高Lv5",
+            "五级冰晶水箱、绑带冰袋、霜沿喷口、雪花底座；蓄压、发射、后坐、回位动作已接入。冰弹使用frost-bolt-sheet，命中迸出尖角冰晶碎片，无全身圆形水泡。"
+          ],
+          "bindings": {
+            "F": {
+              "section": "weapons",
+              "id": "46",
+              "field": "damage",
+              "scale": 1
+            },
+            "G": {
+              "section": "weapons",
+              "id": "46",
+              "field": "attacksPerSecond",
+              "scale": 0.78
+            },
+            "I": {
+              "section": "weapons",
+              "id": "46",
+              "field": "rangeTiles",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "怪物设计",
+      "title": "怪物数值与机制",
+      "headers": [
+        "编号",
+        "母版名称",
+        "新名称",
+        "基础生命",
+        "基础移速\n格/秒",
+        "基础护盾",
+        "击败金币",
+        "终点扣血",
+        "机制说明",
+        "成长规则",
+        "素材与特效需求"
+      ],
+      "widths": [
+        8,
+        24,
+        22,
+        14,
+        15,
+        14,
+        13,
+        13,
+        70,
+        42,
+        45
+      ],
+      "note": "填写基础值，波次/段位成长继承。普通怪移速共享；购物车护盾随本体生命联动，不独立调护盾。",
+      "rows": [
+        {
+          "key": "0",
+          "values": [
+            1,
+            "大爷",
+            null,
+            15,
+            0.4,
+            0,
+            1,
+            1,
+            "已实装。开场0.4格/秒，第4波起逐步提速，最高0.5格/秒；基础15血，不按段位放大首波血量。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "0",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "0",
+              "field": "speedTilesPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "monsters",
+              "id": "0",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "1",
+          "values": [
+            2,
+            "大妈",
+            null,
+            15,
+            0.4,
+            0,
+            1,
+            1,
+            "已实装。开场0.4格/秒，第4波起逐步提速，最高0.5格/秒；基础15血，不按段位放大首波血量。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "1",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "1",
+              "field": "speedTilesPerSecond",
+              "scale": 0.78
+            },
+            "H": {
+              "section": "monsters",
+              "id": "1",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "2",
+          "values": [
+            3,
+            "购物车战神",
+            null,
+            345,
+            0.144,
+            552,
+            5,
+            2,
+            "先显示车体血条，破车时爆炸并移除购物车，再显示本体血条。车体基础552（本轮由690下调20%），本体基础345不变；车体随本体按同一线性波次系数增长，为最终本体血量的1.6倍。破甲溢出伤害不穿透；推车0.144格/秒、破车后0.288格/秒。",
+            "按母版波次、段位与累计压力增长；护盾=本体生命×1.6",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "2",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "2",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "2",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "3",
+          "values": [
+            4,
+            "熊孩子",
+            null,
+            80,
+            0.55,
+            0,
+            4,
+            1,
+            "高速移动，扣血超过三分之二回复正常行走速度",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "3",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "3",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "3",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "4",
+          "values": [
+            5,
+            "带货主播",
+            null,
+            350,
+            0.176,
+            0,
+            5,
+            2,
+            "入场约1.2秒后施法，站定2秒，脚下开启光环并举手机；1.2秒时闪光，4名小怪从传送环出现，环消失后继续走。再次召唤冷却＝MAX(6,9－大段序号×0.35)秒，序号从0起。再次召唤还需前进3格，实际冷却随大段由9秒缩至6.2秒；每只最多3轮，同时存活的召唤怪最多8只。冷却从小怪实际出现时起算。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "4",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "4",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "4",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "5",
+          "values": [
+            6,
+            "流浪汉",
+            null,
+            370,
+            0.176,
+            0,
+            4,
+            2,
+            "每4.5秒投掷一次臭鸡蛋，首次延迟2.5秒。抬手预警0.8秒，飞行约0.45秒，接触后最多影响落点附近2件武器，停攻1.5秒。施法射程2.5格。相同武器受控后3秒内免疫同类硬控，持续时间不叠加。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "5",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "5",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "5",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "6",
+          "values": [
+            7,
+            "鬼手黄牛",
+            null,
+            390,
+            0.208,
+            0,
+            5,
+            2,
+            "经过武器邻近格时偷2枚局内金币并使该武器停攻1秒。同一武器每只黄牛只触发1次，整只黄牛触发间隔1.75秒，最多偷12枚。击败返还全部赃款，另给击败金币。到达终点扣当前金币20%，最多10枚，金币不为负。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "6",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "6",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "6",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "7",
+          "values": [
+            8,
+            "碎瓶醉汉",
+            null,
+            400,
+            0.176,
+            0,
+            5,
+            2,
+            "每4秒向最近武器扔1瓶，首次延迟2.5秒。抬手0.75秒并预示1×1格落点，飞行约0.45秒，接触后攻速降低40%，持续2秒，额外累积3秒热量。同一武器4秒内不重复受此效果，减速不叠加，冷却中的武器不追加热量。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "7",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "7",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "7",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "8",
+          "values": [
+            9,
+            "啦啦队长",
+            null,
+            420,
+            0.192,
+            0,
+            4,
+            2,
+            "鼓舞同侧3格内最多4只友方怪物，不包含自身。每0.8秒恢复目标最大血量3%，每次每目标最多12点，Boss回血减半（最多6点）。移速增加15%。多个队长不叠加治疗与移速；不超过最大血量，不恢复购物车护甲，不跨阵营生效。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "8",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "8",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "8",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "9",
+          "values": [
+            10,
+            "潦倒烟男",
+            null,
+            450,
+            0.176,
+            0,
+            12,
+            2,
+            "局部4×4烟幕持续4秒，首次延迟2.5秒、蓄力1.2秒，之后每8秒施放。范围内武器伤害－25%、攻速－15%，同类烟幕不叠加，离开范围恢复。烟幕限同半场，保留移动躲避的反制空间。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "9",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "9",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "9",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "10",
+          "values": [
+            11,
+            "重病患者",
+            null,
+            600,
+            0.16,
+            0,
+            15,
+            2,
+            "siphon_boss",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "10",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "10",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "10",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "11",
+          "values": [
+            12,
+            "失温症患者",
+            null,
+            470,
+            0.16,
+            0,
+            20,
+            2,
+            "首次入场3秒后尝试施法。停步咏唱1.5秒，提前显示4×4格落点，生成持续5秒的暴风雪法阵，范围内武器攻速降低50%，释放后法阵保持，怪物继续移动，施法开始到下一次施法开始间隔8秒。只影响同侧，不影响备战席，也不增加过热。作为冰属性怪物，失温症患者免疫冰属性伤害。\n【属性交互，已接入】冰属性伤害完全免疫；同时免疫冰冻与冰系减速、冰系附带易伤。物理、声波、电、水及化学伤害正常结算；保鲜膜定身、风力／泡沫减速等非冰控制按各自规则生效。不能仅按特效颜色判定属性。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "11",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "11",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "11",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "12",
+          "values": [
+            13,
+            "自焚者",
+            null,
+            485,
+            0.176,
+            0,
+            20,
+            2,
+            "火焰常驻。靠近同侧武器1格时，使该武器停攻3秒；首次碰到立即触发。相同武器4.5秒内不重复触发，同类停攻取最长剩余时间，不叠加。每0.5秒检查一次，不影响备战席；Boss离开后剩余停攻正常倒数，倒地立即清除本体火焰。\n【灭火机制，已接入】每只自焚者独立记录0～100灭火值，燃烧态被灭火／水系有效命中才增加。2秒未增加后每秒衰减20。满100进入熄火4秒，取消火焰光环及该Boss来源的残余热浪停攻；自身继续移动、受伤，不改变血量。随后复燃预警1秒，期间光环仍关闭；恢复燃烧后2秒不累计灭火值，普通伤害照常。保护结束可再次灭火。熄火、复燃期间不存下一轮灭火值。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "12",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "12",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "12",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "13",
+          "values": [
+            14,
+            "暴躁屠夫",
+            null,
+            493,
+            0.144,
+            0,
+            20,
+            2,
+            "走满2格停步，蓄力1.5秒，锁定前方3格宽×2格深的6格区域。红色地格预警期间可撤回备战席或移出范围，范围不追踪武器。横扫约0.3秒，刀光接触时结算，每刀每件仅1次。基础攻击道具降1级，1级直接击碎并清空地格。合成攻击武器2级及以上降1级，保留当前经验条完成比例；1级合成武器及无等级终极武器损坏停攻8秒，之后恢复。组件、备战席、开拓格、局外升级不受影响。挥砍后虚脱3秒，起身0.5秒，再走2格进入下轮。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "13",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "13",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "13",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "14",
+          "values": [
+            15,
+            "无菌室偏执狂",
+            null,
+            502,
+            0.14,
+            0,
+            20,
+            2,
+            "他走过的格子，地面上的负面效果都会清除，包括泡沫机的攻击，他手持清洁机，清理地面上的污秽（我方的道具残留）",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "14",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "14",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "14",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "15",
+          "values": [
+            16,
+            "防爆队长",
+            null,
+            530,
+            0.128,
+            0,
+            20,
+            2,
+            "超市保安制服、透明防暴盾。弹丸撞盾出现火星，背部留明显的破绽标识。始终持盾面向前进方向",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "15",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "15",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "15",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        },
+        {
+          "key": "16",
+          "values": [
+            17,
+            "电池回收员",
+            null,
+            460,
+            0.192,
+            0,
+            16,
+            2,
+            "每承受8次有效攻击充满电，停步蓄力0.6秒后，为2格内其他同侧怪物施加回收员最大生命值10%的护盾。每层持续4秒，独立到期，最多叠加3层；满层不刷新。不为自身加盾，持续伤害不蓄电，致死一击不放盾。回收员死亡后已发出的护盾保留至到期。",
+            "按母版波次、段位与累计压力增长",
+            null
+          ],
+          "bindings": {
+            "E": {
+              "section": "monsters",
+              "id": "16",
+              "field": "maxHp",
+              "scale": 1
+            },
+            "F": {
+              "section": "monsters",
+              "id": "16",
+              "field": "speedTilesPerSecond",
+              "scale": 1
+            },
+            "H": {
+              "section": "monsters",
+              "id": "16",
+              "field": "killGold",
+              "scale": 1
+            }
+          },
+          "editable": [
+            "D",
+            "J",
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI强度",
+      "title": "电脑对手强度",
+      "headers": [
+        "大段编号",
+        "母版段位",
+        "操作间隔\n秒",
+        "伤害倍率",
+        "收入倍率",
+        "武器名额",
+        "高级名额",
+        "高级等级",
+        "经验需求倍率",
+        "继承的成长与机制"
+      ],
+      "widths": [
+        11,
+        28,
+        14,
+        13,
+        13,
+        13,
+        13,
+        13,
+        17,
+        67
+      ],
+      "note": "一大段一行，直接填倍率或间隔。小段插值、组件/卡槽成长和疲劳规则继承，不重新设计。",
+      "rows": [
+        {
+          "key": "0",
+          "values": [
+            1,
+            "第1大段",
+            2.4,
+            0.65,
+            0.85,
+            4,
+            1,
+            1,
+            2,
+            "组件Lv1；卡槽0；首次延迟1.8秒；疲劳节点180秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "0",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "0",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "0",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "0",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "ai",
+              "id": "0",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "ai",
+              "id": "0",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "ai",
+              "id": "0",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "1",
+          "values": [
+            2,
+            "第2大段",
+            2.2,
+            0.88,
+            0.88,
+            7,
+            2,
+            2,
+            1.9,
+            "组件Lv1；卡槽0；首次延迟1.7秒；疲劳节点210秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "1",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "1",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "1",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "1",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "ai",
+              "id": "1",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "ai",
+              "id": "1",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "ai",
+              "id": "1",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "2",
+          "values": [
+            3,
+            "第3大段",
+            1.9,
+            0.92,
+            0.9,
+            8,
+            5,
+            3,
+            1.25,
+            "组件Lv3；卡槽1；首次延迟1.6秒；疲劳节点245秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "2",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "2",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "2",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "2",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "aiProgression",
+              "id": "2",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "2",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "2",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "3",
+          "values": [
+            4,
+            "第4大段",
+            1.75,
+            0.93,
+            0.92,
+            9,
+            6,
+            5,
+            1.15,
+            "组件Lv4；卡槽1；首次延迟1.5秒；疲劳节点280秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "3",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "3",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "3",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "3",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "aiProgression",
+              "id": "3",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "3",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "3",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "4",
+          "values": [
+            5,
+            "第5大段",
+            1.6,
+            0.94,
+            0.94,
+            10,
+            7,
+            5,
+            1.1,
+            "组件Lv4；卡槽1；首次延迟1.4秒；疲劳节点320秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "4",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "4",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "4",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "4",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "aiProgression",
+              "id": "4",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "4",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "4",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "5",
+          "values": [
+            6,
+            "第6大段",
+            1.45,
+            0.95,
+            0.96,
+            11,
+            8,
+            5,
+            1.05,
+            "组件Lv5；卡槽2；首次延迟1.3秒；疲劳节点365秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "5",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "5",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "5",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "5",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "aiProgression",
+              "id": "5",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "5",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "5",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "6",
+          "values": [
+            7,
+            "第7大段",
+            1.15,
+            0.98,
+            1,
+            14,
+            9,
+            5,
+            1,
+            "组件Lv5；卡槽2；首次延迟1.1秒；疲劳节点450秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "6",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "6",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "6",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "6",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "ai",
+              "id": "6",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "6",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "6",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "7",
+          "values": [
+            8,
+            "第8大段",
+            1,
+            1,
+            1,
+            16,
+            11,
+            5,
+            1,
+            "组件Lv5；卡槽3；首次延迟1秒；疲劳节点510秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "7",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "7",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "7",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "7",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "ai",
+              "id": "7",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "7",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "7",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        },
+        {
+          "key": "8",
+          "values": [
+            9,
+            "第9大段",
+            1,
+            1,
+            1,
+            18,
+            13,
+            5,
+            1,
+            "组件Lv5；卡槽3；首次延迟1秒；疲劳节点600秒"
+          ],
+          "bindings": {
+            "D": {
+              "section": "ai",
+              "id": "8",
+              "field": "thinkSeconds",
+              "scale": 1
+            },
+            "E": {
+              "section": "ai",
+              "id": "8",
+              "field": "damageMultiplier",
+              "scale": 1
+            },
+            "F": {
+              "section": "ai",
+              "id": "8",
+              "field": "incomeMultiplier",
+              "scale": 1
+            },
+            "G": {
+              "section": "ai",
+              "id": "8",
+              "field": "maxWeapons",
+              "scale": 1
+            },
+            "H": {
+              "section": "ai",
+              "id": "8",
+              "field": "maxAdvancedWeapons",
+              "scale": 1
+            },
+            "I": {
+              "section": "aiProgression",
+              "id": "8",
+              "field": "maxAdvancedLevel",
+              "scale": 1
+            },
+            "J": {
+              "section": "aiProgression",
+              "id": "8",
+              "field": "experienceRequirementMultiplier",
+              "scale": 1
+            }
+          },
+          "editable": []
+        }
+      ]
+    },
+    {
+      "name": "合成配方",
+      "title": "合成配方调整",
+      "headers": [
+        "配方编号",
+        "母版成品",
+        "现有配方",
+        "新配方（留空沿用）",
+        "实施说明"
+      ],
+      "widths": [
+        12,
+        27,
+        66,
+        66,
+        50
+      ],
+      "note": "只在需要时填写新配方。可写本表名称；Agent核对ID、材料等级与引用后实施，改表不自动改游戏。",
+      "rows": [
+        {
+          "key": "json-0",
+          "values": [
+            1,
+            "连发打价机",
+            "打价枪 + 小电机",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-1",
+          "values": [
+            2,
+            "循环广播站",
+            "小喇叭 + 大电池",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-2",
+          "values": [
+            3,
+            "旋转扫地机",
+            "扫把 + 小电机",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-3",
+          "values": [
+            4,
+            "冷风机",
+            "电风扇 + 冰袋",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-4",
+          "values": [
+            5,
+            "硬币破甲器",
+            "硬币投射器 + 硬币卷",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-5",
+          "values": [
+            6,
+            "高压泡沫机",
+            "清洁喷壶 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-6",
+          "values": [
+            7,
+            "连锁扫码枪",
+            "打价枪 + 大电池",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-7",
+          "values": [
+            8,
+            "高压番茄炮",
+            "番茄投掷器 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-8",
+          "values": [
+            9,
+            "推货锤",
+            "扫把 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-9",
+          "values": [
+            10,
+            "全自动打包机",
+            "保鲜膜枪 + 小电机",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-10",
+          "values": [
+            11,
+            "压缩回收站",
+            "垃圾桶 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-11",
+          "values": [
+            12,
+            "高压灭火装置",
+            "灭火器 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-12",
+          "values": [
+            13,
+            "高压水炮",
+            "喷水枪 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-13",
+          "values": [
+            14,
+            "辣椒喷射器",
+            "辣椒喷罐 + 增压泵",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "json-14",
+          "values": [
+            15,
+            "冰晶水枪",
+            "喷水枪 + 冰袋",
+            null,
+            "组件合成；等级与经验继承逻辑不变"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-17",
+          "values": [
+            16,
+            "激光结算器",
+            "按母版代码配方，Agent接入时定位材料",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-18",
+          "values": [
+            17,
+            "强力制冷器",
+            "按母版代码配方，Agent接入时定位材料",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-25",
+          "values": [
+            18,
+            "幸运大转盘",
+            "按母版代码配方，Agent接入时定位材料",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-26",
+          "values": [
+            19,
+            "涡轮泡沫清洁机",
+            "按母版代码配方，Agent接入时定位材料",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-31",
+          "values": [
+            20,
+            "液压粉碎堡垒",
+            "推货锤Lv5＋旋转扫地机Lv5；消耗双方，占1格，成品Lv1。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-32",
+          "values": [
+            21,
+            "电磁分拣台",
+            "连锁扫码枪Lv5＋全自动打包机Lv5；消耗双方，占1格，成品Lv1。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-33",
+          "values": [
+            22,
+            "爆汁番茄要塞",
+            "高压番茄炮Lv5＋连发打价机Lv5；消耗双方，占1格。最高5级。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-34",
+          "values": [
+            23,
+            "超导弹币台",
+            "硬币破甲器Lv5＋连锁扫码枪Lv5；消耗双方，占1格，最高5级。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-35",
+          "values": [
+            24,
+            "真空爆浆封装机",
+            "全自动打包机Lv5＋高压番茄炮Lv5；消耗双方，占1格，最高5级。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-37",
+          "values": [
+            25,
+            "循环处理中心",
+            "压缩回收站Lv5＋高压泡沫机Lv5",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-42",
+          "values": [
+            26,
+            "水龙卷泵站",
+            "高压水炮Lv5＋旋转扫地机Lv5；消耗双方，占1格，最高5级。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        },
+        {
+          "key": "code-43",
+          "values": [
+            27,
+            "消防压制堡垒",
+            "高压灭火装置Lv5＋循环广播站Lv5；消耗双方，占1格，最高5级。",
+            null,
+            "代码合成；指定材料等级与经验规则沿用，变更另做源码适配"
+          ],
+          "bindings": {},
+          "editable": [
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "升级规则",
+      "title": "升级与品质默认继承",
+      "headers": [
+        "规则",
+        "沿用Grocery Brawl的内容",
+        "处理方式"
+      ],
+      "widths": [
+        26,
+        112,
+        51
+      ],
+      "note": "升级体系默认不改；合成材料关系在“合成配方”调整。此页无需手动重填。",
+      "rows": [
+        {
+          "key": "0",
+          "values": [
+            "基础品质",
+            "普通、银、铁、金、钻石；同名同品质累积材料，余量保留。",
+            "固定继承"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "1",
+          "values": [
+            "品质材料门槛",
+            "当前包内累计单位：1/2/6/18/54；相邻品质份数：2/3/3/3。",
+            "源码优先，旧PM的2/3/4/5不作当前事实"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "2",
+          "values": [
+            "高级武器升级",
+            "击杀/助攻每次经验沿用；Lv1→5所需经验：12/22/38/55。",
+            "固定继承"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "3",
+          "values": [
+            "高级同名合并",
+            "累计双方经验及余量，额外+5经验；材料折扣沿用。",
+            "固定继承"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "4",
+          "values": [
+            "基础合成高级",
+            "等级由基础品质及投入金币占比换算经验；不统一强制重置Lv1。",
+            "仅材料对应关系可调整"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "5",
+          "values": [
+            "神器获得与升级",
+            "指定两件Lv5高级武器合成神器Lv1；同名同级2合1，最高Lv5。",
+            "合成配方可改；升级方式继承"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "6",
+          "values": [
+            "每件武器成长",
+            "各武器damagePerLevel/ratePerLevel和特殊成长分支保留。",
+            "默认只调1级值"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "7",
+          "values": [
+            "攻速口径",
+            "表内攻速=配置频率×0.78；旋转扫地机另乘5/6。连发发数、持续跳伤和动画帧不当同一指标。",
+            "导出器换算；不改变全局节奏"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "8",
+          "values": [
+            "普通怪移速",
+            "大爷/大妈共享基础速度与波次曲线；两行改值须一致。",
+            "保留段位/波次修正"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "9",
+          "values": [
+            "经济与波次",
+            "开局金币、刷新、奖励、体力、波次与Boss节奏沿用。",
+            "普通表不展开；需要时Agent定位技术明细"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "10",
+          "values": [
+            "升级与特效时序",
+            "升级、品质标识、命中时刻、过热/休息、暂停与存档逻辑保持。",
+            "特效只换表现，逻辑不变"
+          ],
+          "bindings": {},
+          "editable": []
+        },
+        {
+          "key": "11",
+          "values": [
+            "来源",
+            "数值来自所选包内快照；机制文字参考PM，实际行为由源码/新局核对，未核对线上。",
+            "非线上或设备验收"
+          ],
+          "bindings": {},
+          "editable": []
+        }
+      ]
+    },
+    {
+      "name": "主题素材",
+      "title": "主题与素材填写",
+      "headers": [
+        "项目",
+        "母版内容",
+        "新名称/主题",
+        "新素材路径",
+        "特效/风格要求",
+        "进度与备注"
+      ],
+      "widths": [
+        22,
+        34,
+        32,
+        53,
+        55,
+        40
+      ],
+      "note": "未确认的新主题和名称留空。武器/怪物名称在各自页填写；全量文件清单另见素材替换清单.csv。",
+      "rows": [
+        {
+          "key": "0",
+          "values": [
+            "游戏主题",
+            "Grocery Brawl 母版",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "1",
+          "values": [
+            "游戏名称",
+            "Grocery Brawl",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "2",
+          "values": [
+            "地图背景",
+            "现有地图及道路部署格",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "3",
+          "values": [
+            "保护主体",
+            "现有终点保护目标",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "4",
+          "values": [
+            "UI与按钮",
+            "现有页面与状态",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "5",
+          "values": [
+            "图标与品牌",
+            "应用图标、Logo、启动与商店图",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "6",
+          "values": [
+            "音效",
+            "发射、命中、升级、合成、胜负",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "7",
+          "values": [
+            "背景音乐",
+            "现有场景音乐",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "8",
+          "values": [
+            "字体与文案",
+            "母版全部语言及字体覆盖",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "9",
+          "values": [
+            "通用特效",
+            "升级、合成、奖励、受击与死亡",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "10",
+          "values": [
+            "美术风格",
+            "沿用玩法的视角与辨识要求",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "key": "11",
+          "values": [
+            "素材授权",
+            "逐项核对免费商用许可",
+            null,
+            null,
+            null,
+            null
+          ],
+          "bindings": {},
+          "editable": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      ]
+    }
+  ]
+}

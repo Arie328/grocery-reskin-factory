@@ -64,7 +64,7 @@ def numeric(value,where):
         raise ValueError(f'{where}: expected a finite numeric input, not formula/text/boolean')
     return value
 
-def export(workbook,baseline,revision,out,project=None,replace=False):
+def export(workbook,baseline,revision,out,project=None,replace=False,planning=None):
     snapshot=json.loads(Path(baseline).read_text(encoding='utf-8-sig'))
     # Accept both legacy machine labels and the Chinese display workbook. IDs and
     # array indices remain stable; localized labels never become payload keys.
@@ -86,10 +86,15 @@ def export(workbook,baseline,revision,out,project=None,replace=False):
     out=Path(out)
     report_path=out.with_suffix('.report.json')
     protected={Path(workbook).resolve(),Path(baseline).resolve()}
+    protected.add((Path(planning) if planning else Path(baseline).parent/'planning.snapshot.json').resolve())
     if out.resolve() in protected or report_path.resolve() in protected:
         raise ValueError('Output must not overwrite workbook or baseline input')
     if not replace and (out.exists() or report_path.exists()): raise ValueError('Output already exists; choose new path or --replace')
     sheets=read_xlsx(workbook)
+    planning_info=None
+    if '武器设计' in sheets:
+        from planning_workbook import adapt
+        sheets,planning_info=adapt(sheets,snapshot,baseline,planning,project)
     expected={(r['section'],r['id'],r['field'],r['index']):r for r in snapshot['rows']}
     seen=set(); changes=[]; overrides={}
     for sheet_name in dict.fromkeys(r['sheet'] for r in snapshot['rows']):
@@ -204,6 +209,15 @@ def export(workbook,baseline,revision,out,project=None,replace=False):
             'compatibility_dependencies':dependencies,'warnings':warnings,
             'remaining_checks':['BattleBalanceConfig.Parse and complete Catalog for all 45 ranks and maps',
                                 'Unity new-match effective values and target-device play', 'Live environment readback only if publishing is authorized']}
+    if planning_info:
+        locations=planning_info.pop('numericLocations')
+        for change in changes:
+            origin=locations.get((change['section'],change['id'],change['field'],change['index']))
+            if origin:change.update(origin)
+        report['planning']=planning_info
+        if planning_info['pending_implementation']:
+            report['status']='numeric-validated-design-changes-pending-implementation'
+            warnings.append(f"{len(planning_info['pending_implementation'])} 项名称/机制/配方/素材修改已记入报告，未进入数值JSON，需Agent实施与运行验证。")
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(canonical,encoding='utf-8')
     report['candidate_sha256']=sha(out)
@@ -216,7 +230,8 @@ if __name__=='__main__':
     parser.add_argument('workbook'); parser.add_argument('--baseline',required=True)
     parser.add_argument('--revision',required=True,type=int); parser.add_argument('--out',required=True)
     parser.add_argument('--project'); parser.add_argument('--replace',action='store_true')
+    parser.add_argument('--planning',help='Matching planning snapshot; defaults beside baseline')
     a=parser.parse_args()
-    try: export(a.workbook,a.baseline,a.revision,a.out,a.project,a.replace)
+    try: export(a.workbook,a.baseline,a.revision,a.out,a.project,a.replace,a.planning)
     except (ValueError,KeyError,OSError,zipfile.BadZipFile,ET.ParseError) as e:
         print(f'REJECTED: {e}',file=sys.stderr); sys.exit(2)

@@ -5,9 +5,14 @@ import { spawnSync } from 'node:child_process';
 import { Workbook, SpreadsheetFile, FileBlob } from '@oai/artifact-tool';
 
 const args=process.argv.slice(2);
+// Designer view is the default. Keep the former technical workbook explicitly available.
+if(!args.includes('--technical')&&!args.includes('--input')){
+  await import('./build_planning_workbook.mjs');
+  process.exit(0);
+}
 function option(key, fallback){ const i=args.indexOf(key); return i>=0?args[i+1]:fallback; }
 const baseline=option('--baseline',path.resolve(import.meta.dirname,'../assets/baseline.snapshot.json'));
-const output=option('--out',path.resolve(import.meta.dirname,'../assets/数值与主题模板.xlsx'));
+const output=option('--out',path.resolve(import.meta.dirname,'../assets/数值技术明细.xlsx'));
 const previewDir=option('--previews',null);
 // Migrate the old template in place only at known example cells. Never rebuild user inputs.
 const input=option('--input',null);
